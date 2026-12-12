@@ -68,3 +68,71 @@ img {
   max-width: 100%;
   display: block;
 }
+
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-superficie);
+}
+
+.cabecera-superior {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: var(--espacio-medio);
+}
+
+.cabecera-logo {
+  grid-column: 2;
+}
+
+.cabecera-carrito {
+  grid-column: 3;
+  justify-self: end;
+  position: relative;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.cabecera-carrito:hover {
+  color: var(--color-acento-claro);
+}
+
+.carrito-contador {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background-color: var(--color-acento);
+  color: var(--color-texto);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.cabecera nav ul {
+  display: flex;
+  justify-content: center;
+  gap: var(--espacio-grande);
+  list-style: none;
+}
+
+.cabecera nav a {
+  color: var(--color-texto);
+  font-family: var(--fuente-titulos);
+  text-transform: uppercase;
+}
+
+.cabecera nav a:hover {
+  color: var(--color-acento-claro);
+}
+
+#novedades,
+#catalogo {
+  scroll-margin-top: 150px;
+}
