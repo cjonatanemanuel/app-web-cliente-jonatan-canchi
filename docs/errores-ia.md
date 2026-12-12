@@ -26,3 +26,15 @@ los corregí.
   resto de la página.
 - **Corrección:** agregué `font: inherit` para esos cuatro elementos, así toman
   la fuente del elemento que los contiene.
+
+
+## 4. Estilos aplicados según la posición de los elementos (PR #4)
+- **Qué generó:** para ubicar el logo y el carrito en el Grid del header uso
+  selectores por posición: `.cabecera-superior > a:first-child` para el logo y
+  `a:last-child` para el carrito, sin darles una clase propia.
+- **Problema:** los estilos dependían del orden de los elementos, no de lo que
+  son. Si se agregaba otro elemento en esa fila (por ejemplo, el botón del menú
+  para celular), el logo deja de ser el primer hijo y los estilos se aplican al
+  elemento equivocado.
+- **Corrección:** agregué las clases `cabecera-logo` y `cabecera-carrito` en el
+  HTML y las usé en el CSS en lugar de los selectores por posición.
