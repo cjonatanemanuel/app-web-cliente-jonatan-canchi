@@ -7,6 +7,80 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-  <h1>MICOMIC</h1>
+  <header class="cabecera">
+    <a href="index.html">MiComic</a>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="#novedades">Novedades</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="pages/carrito.html">Carrito</a></li>
+        <li><a href="pages/contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="banner">
+      <h1>Bienvenido a MiComic</h1>
+      <p>Descubrí las mejores historietas de tus superhéroes favoritos.</p>
+      <a href="#catalogo">Ver catálogo</a>
+    </section>
+
+        <section id="novedades" class="novedades">
+      <h2>Novedades de la semana</h2>
+      <div class="lista-novedades">
+        <article class="card-producto">
+          <img src="assets/img/portadas/ejemplo.jpg" alt="Portada de la historieta Spider-Man: El último deseo">
+          <h3>Spider-Man: El último deseo</h3>
+          <p>Colección: Spider-Man</p>
+          <p>Precio: $12.999</p>
+          <a href="pages/producto.html">Ver detalle</a>
+          <button type="button">Agregar al carrito</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalogo">
+      <h2>Catálogo</h2>
+      <aside class="filtros">
+        <form>
+          <fieldset>
+            <legend>Colección</legend>
+            <input type="checkbox" id="filtro-spiderman" name="coleccion" value="spiderman">
+            <label for="filtro-spiderman">Spider-Man</label>
+            <input type="checkbox" id="filtro-avengers" name="coleccion" value="avengers">
+            <label for="filtro-avengers">Avengers</label>
+            <input type="checkbox" id="filtro-xmen" name="coleccion" value="xmen">
+            <label for="filtro-xmen">X-Men</label>
+            <input type="checkbox" id="filtro-otros" name="coleccion" value="otros">
+            <label for="filtro-otros">Otros</label>
+          </fieldset>
+          <fieldset>
+            <legend>Precio</legend>
+            <label for="precio-minimo">Mínimo</label>
+            <input type="number" id="precio-minimo" name="precio-minimo" min="0">
+            <label for="precio-maximo">Máximo</label>
+            <input type="number" id="precio-maximo" name="precio-maximo" min="0">
+          </fieldset>
+          <button type="submit">Aplicar filtros</button>
+        </form>
+      </aside>
+      <div class="lista-productos">
+        <article class="card-producto">
+          <img src="assets/img/portadas/ejemplo.jpg" alt="Portada de la historieta Avengers: La era de Ultron">
+          <h3>Avengers: La era de Ultron</h3>
+          <p>Colección: Avengers</p>
+          <p>Precio: $15.499</p>
+          <a href="pages/producto.html">Ver detalle</a>
+          <button type="button">Agregar al carrito</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 MICOMIC</p>
+  </footer>
 </body>
 </html>
