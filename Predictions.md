@@ -21,3 +21,12 @@
    debería verse con fondo oscuro, texto claro, títulos en Oswald y botones
    rojos. Si cambio el valor de una variable de color, tiene que cambiar en
    toda la página. Todavía sin maquetar: sin Grid ni Flexbox.
+
+4. Header: espero que el header tenga dos filas, al estilo de Marvel. En la
+   primera, el logo (imagen) centrado con un Grid de tres columnas y el ícono
+   SVG del carrito a la derecha, con una burbuja que muestra la cantidad (0)
+   posicionada con absolute sobre el ícono, que tiene relative. En la segunda
+   fila, los links Inicio, Novedades, Catálogo y Contacto centrados con
+   Flexbox: Carrito sale del menú y pasa a ser el ícono. El header queda fijo
+   arriba al hacer scroll (sticky, con z-index), y al hacer clic en Novedades
+   o Catálogo la sección no queda tapada por el header.
