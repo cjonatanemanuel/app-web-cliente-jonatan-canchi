@@ -1,20 +1,6 @@
-1. Quiero hacer la estructura base de mi index.html con un encabezado, filtro de categorias, catalogo cetral y footer.
+# Predicciones - MICOMIC
 
-2. Quiero crear la pagina de detalle del producto donde se puedan ver especificaciones del mismo
-
-3. Quiero crear pantalla de carrito y contacto del ecommerce
-
-4. Maquetar con los estilos principales header, catalogo, nav y footer
-
-5. Mejorar interfaz y maquetado del catalogo
-
-6. Agrego buscador de productos y filtro de precios
-
-7. Agrego menu hamburguesa para vista mobile
-
-8. Agregar productos dinamicamente desde javascript
-
-9. Agregar buscador de productos y arrow functions
-
-10. Crear filtros de productos 
-
+1. Estructura inicial: elimino el código del template y organizo el proyecto
+   con index.html en la raíz, los demás HTML en pages/ y una carpeta assets/
+   con css, js e img. Espero que tanto index.html como las páginas de pages/
+   carguen el mismo styles.css (las de pages/ usando ../ en la ruta).
