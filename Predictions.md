@@ -13,3 +13,11 @@
    de catálogo con un aside de filtros (fieldset con Spider-Man, Avengers, X-Men
    y Otros, más precio mínimo y máximo) y una card de ejemplo en un article.
    Al final, un footer. Todavía sin estilos.
+
+3. Estilos base: espero que styles.css tenga un :root con variables para la
+   paleta (fondo #121212, superficie, texto, texto suave, acento rojo y acento
+   claro), las tipografías y los espaciados. Las fuentes Oswald (títulos) e
+   Inter (texto) se cargan desde Google Fonts en el head del index. La página
+   debería verse con fondo oscuro, texto claro, títulos en Oswald y botones
+   rojos. Si cambio el valor de una variable de color, tiene que cambiar en
+   toda la página. Todavía sin maquetar: sin Grid ni Flexbox.
