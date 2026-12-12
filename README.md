@@ -3,6 +3,10 @@
 E-commerce de historietas desarrollado para la materia Aplicaciones Web Cliente
 (ISTEA, 2026).
 
+## Demo en vivo
+
+[Ver el sitio en GitHub Pages](https://cjonatanemanuel.github.io/app-web-cliente-jonatan-canchi/)
+
 ## Funcionalidades previstas
 - Catálogo de historietas con buscador y filtros
 - Detalle de producto
