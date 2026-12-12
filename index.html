@@ -1,100 +1,161 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MICOMIC</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
-</head>
-<body>
-  <header class="cabecera">
-    <div class="cabecera-superior">
-      <a href="index.html">
-        <img src="assets/img/logo-micomic.png" alt="MICOMIC" width="200" height="80">
-      </a>
-      <a href="pages/carrito.html" aria-label="Ver carrito">
-        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-        </svg>
-        <span class="carrito-contador" aria-live="polite">0</span>
-      </a>
-    </div>
-    <nav aria-label="Navegación principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="#novedades">Novedades</a></li>
-        <li><a href="#catalogo">Catálogo</a></li>
-        <li><a href="pages/contacto.html">Contacto</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <section class="banner">
-      <h1>Bienvenido a MiComic</h1>
-      <p>Descubrí las mejores historietas de tus superhéroes favoritos.</p>
-      <a href="#catalogo">Ver catálogo</a>
-    </section>
-
-        <section id="novedades" class="novedades">
-      <h2>Novedades de la semana</h2>
-      <div class="lista-novedades">
-        <article class="card-producto">
-          <img src="assets/img/portadas/ejemplo.jpg" alt="Portada de la historieta Spider-Man: El último deseo">
-          <h3>Spider-Man: El último deseo</h3>
-          <p>Colección: Spider-Man</p>
-          <p>Precio: $12.999</p>
-          <a href="pages/producto.html">Ver detalle</a>
-          <button type="button">Agregar al carrito</button>
-        </article>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MICOMIC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="cabecera-superior">
+        <a href="index.html" class="cabecera-logo">
+          <img
+            src="assets/img/logo-micomic.png"
+            alt="MICOMIC"
+            width="200"
+            height="80"
+          />
+        </a>
+        <a
+          href="pages/carrito.html"
+          class="cabecera-carrito"
+          aria-label="Ver carrito"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path
+              d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+            ></path>
+          </svg>
+          <span class="carrito-contador" aria-live="polite">0</span>
+        </a>
       </div>
-    </section>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="#novedades">Novedades</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="pages/contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
 
-    <section id="catalogo" class="catalogo">
-      <h2>Catálogo</h2>
-      <aside class="filtros">
-        <form>
-          <fieldset>
-            <legend>Colección</legend>
-            <input type="checkbox" id="filtro-spiderman" name="coleccion" value="spiderman">
-            <label for="filtro-spiderman">Spider-Man</label>
-            <input type="checkbox" id="filtro-avengers" name="coleccion" value="avengers">
-            <label for="filtro-avengers">Avengers</label>
-            <input type="checkbox" id="filtro-xmen" name="coleccion" value="xmen">
-            <label for="filtro-xmen">X-Men</label>
-            <input type="checkbox" id="filtro-otros" name="coleccion" value="otros">
-            <label for="filtro-otros">Otros</label>
-          </fieldset>
-          <fieldset>
-            <legend>Precio</legend>
-            <label for="precio-minimo">Mínimo</label>
-            <input type="number" id="precio-minimo" name="precio-minimo" min="0">
-            <label for="precio-maximo">Máximo</label>
-            <input type="number" id="precio-maximo" name="precio-maximo" min="0">
-          </fieldset>
-          <button type="submit">Aplicar filtros</button>
-        </form>
-      </aside>
-      <div class="lista-productos">
-        <article class="card-producto">
-          <img src="assets/img/portadas/ejemplo.jpg" alt="Portada de la historieta Avengers: La era de Ultron">
-          <h3>Avengers: La era de Ultron</h3>
-          <p>Colección: Avengers</p>
-          <p>Precio: $15.499</p>
-          <a href="pages/producto.html">Ver detalle</a>
-          <button type="button">Agregar al carrito</button>
-        </article>
-      </div>
-    </section>
-  </main>
+    <main>
+      <section class="banner">
+        <h1>Bienvenido a MiComic</h1>
+        <p>Descubrí las mejores historietas de tus superhéroes favoritos.</p>
+        <a href="#catalogo">Ver catálogo</a>
+      </section>
 
-  <footer>
-    <p>© 2026 MICOMIC</p>
-  </footer>
-</body>
+      <section id="novedades" class="novedades">
+        <h2>Novedades de la semana</h2>
+        <div class="lista-novedades">
+          <article class="card-producto">
+            <img
+              src="assets/img/portadas/ejemplo.jpg"
+              alt="Portada de la historieta Spider-Man: El último deseo"
+            />
+            <h3>Spider-Man: El último deseo</h3>
+            <p>Colección: Spider-Man</p>
+            <p>Precio: $12.999</p>
+            <a href="pages/producto.html">Ver detalle</a>
+            <button type="button">Agregar al carrito</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="catalogo" class="catalogo">
+        <h2>Catálogo</h2>
+        <aside class="filtros">
+          <form>
+            <fieldset>
+              <legend>Colección</legend>
+              <input
+                type="checkbox"
+                id="filtro-spiderman"
+                name="coleccion"
+                value="spiderman"
+              />
+              <label for="filtro-spiderman">Spider-Man</label>
+              <input
+                type="checkbox"
+                id="filtro-avengers"
+                name="coleccion"
+                value="avengers"
+              />
+              <label for="filtro-avengers">Avengers</label>
+              <input
+                type="checkbox"
+                id="filtro-xmen"
+                name="coleccion"
+                value="xmen"
+              />
+              <label for="filtro-xmen">X-Men</label>
+              <input
+                type="checkbox"
+                id="filtro-otros"
+                name="coleccion"
+                value="otros"
+              />
+              <label for="filtro-otros">Otros</label>
+            </fieldset>
+            <fieldset>
+              <legend>Precio</legend>
+              <label for="precio-minimo">Mínimo</label>
+              <input
+                type="number"
+                id="precio-minimo"
+                name="precio-minimo"
+                min="0"
+              />
+              <label for="precio-maximo">Máximo</label>
+              <input
+                type="number"
+                id="precio-maximo"
+                name="precio-maximo"
+                min="0"
+              />
+            </fieldset>
+            <button type="submit">Aplicar filtros</button>
+          </form>
+        </aside>
+        <div class="lista-productos">
+          <article class="card-producto">
+            <img
+              src="assets/img/portadas/ejemplo.jpg"
+              alt="Portada de la historieta Avengers: La era de Ultron"
+            />
+            <h3>Avengers: La era de Ultron</h3>
+            <p>Colección: Avengers</p>
+            <p>Precio: $15.499</p>
+            <a href="pages/producto.html">Ver detalle</a>
+            <button type="button">Agregar al carrito</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 MICOMIC</p>
+    </footer>
+  </body>
 </html>

@@ -83,11 +83,11 @@ img {
   padding: var(--espacio-medio);
 }
 
-.cabecera-superior > a:first-child {
+.cabecera-logo {
   grid-column: 2;
 }
 
-.cabecera-superior > a:last-child {
+.cabecera-carrito {
   grid-column: 3;
   justify-self: end;
   position: relative;
@@ -95,7 +95,7 @@ img {
   text-decoration: none;
 }
 
-.cabecera-superior > a:last-child:hover {
+.cabecera-carrito:hover {
   color: var(--color-acento-claro);
 }
 
