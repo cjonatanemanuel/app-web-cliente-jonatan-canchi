@@ -68,6 +68,10 @@ const renderizarProductos = (lista, contenedor, mostrarBadge) => {
 
 const listaNovedades = document.querySelector('.lista-novedades');
 const listaProductos = document.querySelector('.lista-productos');
+const buscador = document.querySelector('#buscador');
+const formFiltros = document.querySelector('.filtros form');
+const precioMinimo = document.querySelector('#precio-minimo');
+const precioMaximo = document.querySelector('#precio-maximo');
 
 const mostrarMensaje = (contenedor, texto, esError = false) => {
   contenedor.replaceChildren();
@@ -80,6 +84,74 @@ const mostrarMensaje = (contenedor, texto, esError = false) => {
   mensaje.textContent = texto;
 
   contenedor.append(mensaje);
+};
+
+const normalizar = (texto) =>
+  texto
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '');
+
+const leerPrecio = (input) => {
+  if (input.value.trim() === '' || !input.checkValidity()) {
+    return null;
+  }
+
+  return Number(input.value);
+};
+
+const actualizarCatalogo = () => {
+  const textoBuscado = normalizar(buscador.value);
+
+  const coleccionesElegidas = [
+    ...formFiltros.querySelectorAll('input[name="coleccion"]:checked'),
+  ].map((input) => input.value);
+
+  const minimo = leerPrecio(precioMinimo);
+  const maximo = leerPrecio(precioMaximo);
+
+  const filtrados = productos.filter((producto) => {
+    const coincideTitulo = normalizar(producto.titulo).includes(textoBuscado);
+
+    const coincideColeccion =
+      coleccionesElegidas.length === 0 ||
+      coleccionesElegidas.includes(normalizar(producto.coleccion));
+
+    const coincideMinimo = minimo === null || producto.precio >= minimo;
+    const coincideMaximo = maximo === null || producto.precio <= maximo;
+
+    return (
+      coincideTitulo && coincideColeccion && coincideMinimo && coincideMaximo
+    );
+  });
+
+  if (filtrados.length === 0) {
+    mostrarMensaje(
+      listaProductos,
+      'No encontramos historietas con esos criterios.',
+    );
+    return;
+  }
+
+  renderizarProductos(filtrados, listaProductos, true);
+};
+
+const iniciarFiltros = () => {
+  buscador.addEventListener('input', actualizarCatalogo);
+  formFiltros.addEventListener('input', actualizarCatalogo);
+
+  formFiltros.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+  });
+
+  const botonLimpiar = formFiltros.querySelector('.boton-limpiar');
+
+  botonLimpiar.addEventListener('click', () => {
+    formFiltros.reset();
+    buscador.value = '';
+    actualizarCatalogo();
+  });
 };
 
 const iniciarCatalogo = async () => {
@@ -95,7 +167,7 @@ const iniciarCatalogo = async () => {
       false,
     );
 
-    renderizarProductos(productos, listaProductos, true);
+    actualizarCatalogo();
   } catch (error) {
     console.error(error);
 
@@ -106,5 +178,6 @@ const iniciarCatalogo = async () => {
   }
 };
 
+iniciarFiltros();
 iniciarCatalogo();
 
