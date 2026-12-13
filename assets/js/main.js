@@ -1,3 +1,5 @@
+let productos = [];
+
 const formatearPrecio = (precio) => `$${precio.toLocaleString('es-AR')}`;
 
 const crearCard = (producto, mostrarBadge) => {
@@ -67,10 +69,42 @@ const renderizarProductos = (lista, contenedor, mostrarBadge) => {
 const listaNovedades = document.querySelector('.lista-novedades');
 const listaProductos = document.querySelector('.lista-productos');
 
-renderizarProductos(
-  productos.filter((producto) => producto.novedad),
-  listaNovedades,
-  false,
-);
+const mostrarMensaje = (contenedor, texto, esError = false) => {
+  contenedor.replaceChildren();
 
-renderizarProductos(productos, listaProductos, true);
+  const mensaje = document.createElement('p');
+  mensaje.className = 'mensaje-estado';
+  if (esError) {
+    mensaje.classList.add('mensaje-error');
+  }
+  mensaje.textContent = texto;
+
+  contenedor.append(mensaje);
+};
+
+const iniciarCatalogo = async () => {
+  mostrarMensaje(listaNovedades, 'Cargando historietas…');
+  mostrarMensaje(listaProductos, 'Cargando historietas…');
+
+  try {
+    productos = await obtenerProductos();
+
+    renderizarProductos(
+      productos.filter((producto) => producto.novedad),
+      listaNovedades,
+      false,
+    );
+
+    renderizarProductos(productos, listaProductos, true);
+  } catch (error) {
+    console.error(error);
+
+    const mensajeError =
+      'No pudimos cargar el catálogo. Intentá de nuevo más tarde.';
+    mostrarMensaje(listaNovedades, mensajeError, true);
+    mostrarMensaje(listaProductos, mensajeError, true);
+  }
+};
+
+iniciarCatalogo();
+
