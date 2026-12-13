@@ -45,3 +45,16 @@
    y el copyright. El logo del header se ve más chico (160 × 64) en el mismo
    lugar, y al hacer clic en Novedades o Catálogo la sección sigue sin quedar
    tapada por el header.
+
+   6. Datos y render del catálogo: espero que exista assets/js/productos.js con
+   un array de 16 productos (id, titulo, coleccion, precio, portada, novedad y
+   descripcion) y un assets/js/main.js, los dos cargados con defer. Al abrir
+   la página, Novedades muestra solo las 4 historietas marcadas como novedad y
+   el Catálogo muestra las 16, todas generadas con JavaScript con
+   createElement, sin innerHTML. Cada card tiene la portada y el título como
+   links a pages/producto.html?id=N, la colección, el precio con formato
+   argentino ($14.999) y un botón "Agregar al carrito" con data-id. En el
+   catálogo, los productos que son novedad muestran un badge "Nuevo". Las
+   cards de ejemplo del HTML desaparecen y ya no hay imágenes rotas ni errores
+   en la consola. Las cards todavía no tienen estilos y el botón todavía no
+   hace nada.
