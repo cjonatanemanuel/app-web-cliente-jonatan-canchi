@@ -176,3 +176,20 @@
     también en el catálogo del inicio sin tocar el código, y si cargo la
     portada con una URL completa, la imagen se ve en la tabla y en la
     tienda.
+
+17. Editar y eliminar productos: espero que la tabla del admin tenga una
+    columna "Acciones" con los botones "Editar" y "Eliminar" en cada
+    fila. Al tocar "Editar", la página sube hasta el formulario, que se
+    completa con los datos de ese producto: el título cambia a "Editar
+    producto", el botón a "Guardar cambios" y aparece un botón
+    "Cancelar". Si cambio la portada del producto 18 por
+    assets/img/portadas/portada-05.webp y guardo, aparece "Producto
+    actualizado", el formulario vuelve al modo alta y la fila 18 muestra
+    la portada nueva. En Network se ve un PATCH a productos?id=eq.18 con
+    estado 200. "Cancelar" vacía el formulario y lo vuelve al modo alta
+    sin guardar nada. Al tocar "Eliminar" aparece un cuadro de
+    confirmación: si cancelo no pasa nada, y si acepto el producto
+    desaparece de la tabla y en Network se ve un DELETE a
+    productos?id=eq.17 con estado 204. Después de eliminar los productos
+    de prueba 17 y 18, la tabla vuelve a "Productos del catálogo (16)" y
+    el catálogo del inicio tampoco los muestra.
