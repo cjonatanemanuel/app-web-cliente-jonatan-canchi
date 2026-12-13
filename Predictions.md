@@ -105,3 +105,13 @@
     al principio, con las 16 historietas. Si nada coincide, aparece
     "No encontramos historietas con esos criterios.". Las novedades no
     cambian.
+
+11. Agregar al carrito: espero que al tocar "Agregar al carrito" en
+    cualquier card (de novedades o del catálogo), el botón cambie a
+    "¡Agregado!" por un segundo y la burbuja del carrito en el header sume
+    1. Si agrego dos veces la misma historieta, la burbuja sigue sumando
+    (cuenta unidades). En DevTools → Application → Local Storage aparece la
+    clave micomic-carrito con un array de objetos con id y cantidad. Si
+    recargo la página, la burbuja mantiene el número. Agregar sigue
+    funcionando después de buscar o filtrar. La página del carrito todavía
+    no muestra nada.
