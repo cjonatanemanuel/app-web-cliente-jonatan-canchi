@@ -801,6 +801,7 @@ main {
   border-radius: 6px;
   padding: var(--espacio-medio) var(--espacio-grande) var(--espacio-grande);
   background-color: var(--color-fondo-claro);
+  scroll-margin-top: 140px;
 }
 
 .admin-alta h2 {
@@ -865,10 +866,6 @@ main {
 .mensaje-exito {
   color: var(--color-exito);
   font-weight: 600;
-}
-
-.admin-alta {
-  scroll-margin-top: 140px;
 }
 
 .form-botones {
