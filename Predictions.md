@@ -59,7 +59,6 @@
    en la consola. Las cards todavía no tienen estilos y el botón todavía no
    hace nada.
 
-
 7. Estilos del catálogo: espero que la zona de Novedades y Catálogo tenga
    fondo claro con texto oscuro, mientras el header, el banner y el footer
    siguen oscuros, y que el corte diagonal del banner deje ver el fondo claro.
@@ -82,3 +81,14 @@
    se marcan con el color de acento; si escribo un número negativo, el campo
    se pone en rojo. El botón "Aplicar filtros" ocupa todo el ancho del panel.
    Los filtros todavía no filtran.
+
+9. Conexión con Supabase: espero que el catálogo y las novedades se vean
+   igual que antes, pero que los productos ahora lleguen desde la tabla
+   productos de Supabase y no desde el array local, que se borra. Mientras
+   cargan, aparece un mensaje "Cargando historietas…". En DevTools → Network
+   se ve un pedido GET a /rest/v1/productos que responde 200 con los 16
+   productos en JSON, con los headers apikey y Authorization. Si la conexión
+   falla (por ejemplo, con una clave incorrecta), en lugar de las cards
+   aparece un mensaje de error en la página y el detalle se ve en la consola.
+   La clave que va en el código es la publishable, que es pública y está
+   protegida por RLS.
