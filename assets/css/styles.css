@@ -134,5 +134,111 @@ img {
 
 #novedades,
 #catalogo {
-  scroll-margin-top: 150px;
+  scroll-margin-top: 130px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--espacio-grande);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  min-height: clamp(26rem, 70dvh, 36rem);
+  background-image: linear-gradient(
+      to right,
+      var(--color-fondo) 45%,
+      transparent 85%
+    ),
+    url('../img/banner-portadas.webp');
+  background-size: cover;
+  background-position: right center;
+  background-color: var(--color-fondo);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+}
+
+.banner-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-medio);
+  max-width: 32rem;
+}
+
+.banner-etiqueta {
+  font-family: var(--fuente-titulos);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+.banner h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.05;
+}
+
+.banner p {
+  color: var(--color-texto-suave);
+}
+
+.banner-boton {
+  display: inline-block;
+  background-color: var(--color-acento);
+  color: var(--color-texto);
+  font-family: var(--fuente-titulos);
+  text-transform: uppercase;
+  padding: var(--espacio-chico) var(--espacio-medio);
+  transform: skewX(-15deg);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.banner-boton span {
+  display: inline-block;
+  transform: skewX(15deg);
+}
+
+.banner-boton:hover {
+  background-color: var(--color-texto);
+  color: var(--color-acento);
+  text-decoration: none;
+}
+
+.pie {
+  background-color: var(--color-superficie);
+  border-top: 3px solid var(--color-acento);
+  padding-block: var(--espacio-grande);
+}
+
+.pie-contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espacio-medio);
+}
+
+.pie-contenido nav ul {
+  display: flex;
+  gap: var(--espacio-medio);
+  list-style: none;
+}
+
+.pie-contenido nav a {
+  color: var(--color-texto);
+}
+
+.pie-contenido nav a:hover {
+  color: var(--color-acento-claro);
+}
+
+.pie-marca {
+  font-family: var(--fuente-titulos);
+}
+
+.pie-copyright {
+  color: var(--color-texto-suave);
 }

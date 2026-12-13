@@ -30,3 +30,18 @@
    Flexbox: Carrito sale del menú y pasa a ser el ícono. El header queda fijo
    arriba al hacer scroll (sticky, con z-index), y al hacer clic en Novedades
    o Catálogo la sección no queda tapada por el header.
+
+   5. Banner, contenedor y footer: espero que el banner ocupe gran parte de la
+   primera pantalla, con el collage de portadas a la derecha fundiéndose en
+   negro hacia la izquierda, donde va el texto: una línea chica con letras
+   espaciadas, el título grande (que se achica solo en pantallas chicas, sin
+   media queries), el párrafo y el botón "Ver catálogo" rojo e inclinado como
+   un paralelogramo, con el texto derecho, que cambia de color con una
+   transición al pasar el mouse. El borde de abajo del banner queda cortado en
+   diagonal. En pantallas anchas, el contenido del banner y del footer no se
+   estira más allá de un ancho máximo, usando una clase contenedor
+   reutilizable. El footer tiene fondo de superficie, una línea roja arriba y
+   tres bloques en fila: la marca, los links a Novedades, Catálogo y Contacto,
+   y el copyright. El logo del header se ve más chico (160 × 64) en el mismo
+   lugar, y al hacer clic en Novedades o Catálogo la sección sigue sin quedar
+   tapada por el header.

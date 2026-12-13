@@ -19,8 +19,8 @@
           <img
             src="assets/img/logo-micomic.png"
             alt="MICOMIC"
-            width="200"
-            height="80"
+            width="140"
+            height="56"
           />
         </a>
         <a
@@ -61,9 +61,16 @@
 
     <main>
       <section class="banner">
-        <h1>Bienvenido a MiComic</h1>
-        <p>Descubrí las mejores historietas de tus superhéroes favoritos.</p>
-        <a href="#catalogo">Ver catálogo</a>
+        <div class="contenedor">
+          <div class="banner-texto">
+            <p class="banner-etiqueta">Novedades cada semana</p>
+            <h1>Bienvenido a MiComic</h1>
+            <p>Descubrí las mejores historietas de tus superhéroes favoritos.</p>
+            <a href="#catalogo" class="banner-boton"
+              ><span>Ver catálogo</span></a
+            >
+          </div>
+        </div>
       </section>
 
       <section id="novedades" class="novedades">
@@ -154,8 +161,18 @@
       </section>
     </main>
 
-    <footer>
-      <p>© 2026 MICOMIC</p>
+    <footer class="pie">
+      <div class="contenedor pie-contenido">
+        <p class="pie-marca">MICOMIC</p>
+        <nav aria-label="Enlaces del pie">
+          <ul>
+            <li><a href="#novedades">Novedades</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="pages/contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
+        <p class="pie-copyright">© 2026 MICOMIC</p>
+      </div>
     </footer>
   </body>
 </html>
