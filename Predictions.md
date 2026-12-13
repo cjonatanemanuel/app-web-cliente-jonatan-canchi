@@ -161,3 +161,18 @@
     error. Si cierro sesión y vuelvo a entrar, la tabla se carga de nuevo
     sin filas repetidas. La página del carrito sigue mostrando las portadas
     igual que antes, aunque resolverPortada se haya movido a api.js.
+
+16. Alta de productos: espero que en el panel del admin, arriba de la
+    tabla, aparezca una card "Agregar producto" con título, colección
+    (un select), precio, portada (con una ayuda debajo), descripción y un
+    checkbox "Marcar como novedad" que no se estira a todo el ancho. Si
+    intento enviar sin completar los campos obligatorios o con un precio
+    negativo, el navegador no deja y el campo se marca en rojo recién
+    después de tocarlo. Al completar los datos y tocar "Agregar producto",
+    el botón dice "Guardando…", aparece en verde "Producto agregado:" con
+    el título, el formulario se vacía y la tabla pasa a "Productos del
+    catálogo (17)" con el producto nuevo al final. En Network se ve el
+    POST a /rest/v1/productos con estado 201. El producto nuevo aparece
+    también en el catálogo del inicio sin tocar el código, y si cargo la
+    portada con una URL completa, la imagen se ve en la tabla y en la
+    tienda.
