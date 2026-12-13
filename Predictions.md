@@ -115,3 +115,16 @@
     recargo la página, la burbuja mantiene el número. Agregar sigue
     funcionando después de buscar o filtrar. La página del carrito todavía
     no muestra nada.
+
+12. Página del carrito: espero que pages/carrito.html tenga el mismo header
+    y footer que el inicio, con los links funcionando desde la carpeta
+    pages, y que muestre una fila por cada historieta del carrito con su
+    portada, título, colección, precio unitario, botones − y + para la
+    cantidad, subtotal y un botón Eliminar. Los datos salen de Supabase
+    cruzados con los ids del localStorage. Al cambiar cantidades o eliminar,
+    se actualizan el subtotal, el total del resumen y la burbuja del header.
+    "Vaciar carrito" pide confirmación y deja el mensaje "Tu carrito está
+    vacío" con un link al catálogo. "Finalizar compra" abre un modal
+    (dialog) con un check verde, "¡Gracias por tu compra!", un número de
+    pedido, la cantidad de historietas y el total pagado; al cerrarlo, el
+    carrito se vacía y vuelvo al inicio con la burbuja en 0.
