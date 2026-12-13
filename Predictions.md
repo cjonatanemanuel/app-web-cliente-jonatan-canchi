@@ -92,3 +92,16 @@
    aparece un mensaje de error en la página y el detalle se ve en la consola.
    La clave que va en el código es la publishable, que es pública y está
    protegida por RLS.
+
+10. Buscador y filtros: espero que arriba del panel de filtros aparezca un
+    campo "Buscar" y que, a medida que escribo, el catálogo muestre solo las
+    historietas cuyo nombre contiene lo escrito, sin apretar Enter y sin
+    distinguir mayúsculas, tildes, guiones ni espacios ("spiderman"
+    encuentra "The Amazing Spider-Man"). Los filtros se aplican al instante:
+    al tildar una o más colecciones se muestran solo esas, y con precio
+    mínimo y máximo solo las que están en ese rango. El buscador y los
+    filtros se combinan. Si escribo un precio negativo, ese valor se ignora.
+    El botón "Aplicar filtros" pasa a ser "Limpiar filtros" y deja todo como
+    al principio, con las 16 historietas. Si nada coincide, aparece
+    "No encontramos historietas con esos criterios.". Las novedades no
+    cambian.
