@@ -12,6 +12,7 @@
     />
     <link rel="stylesheet" href="../assets/css/styles.css" />
     <script src="../assets/js/config.js" defer></script>
+    <script src="../assets/js/api.js" defer></script>
     <script src="../assets/js/storage.js" defer></script>
     <script src="../assets/js/carrito.js" defer></script>
     <script src="../assets/js/auth.js" defer></script>
@@ -93,6 +94,23 @@
           <button type="button" class="boton-cerrar-sesion">
             Cerrar sesión
           </button>
+          <p class="mensaje-tabla mensaje-estado" aria-live="polite" hidden></p>
+          <div class="tabla-contenedor" hidden>
+            <table class="tabla-productos">
+              <caption>Productos del catálogo</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Portada</th>
+                  <th scope="col">Título</th>
+                  <th scope="col">Colección</th>
+                  <th scope="col">Precio</th>
+                  <th scope="col">Novedad</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
       </section>
     </main>

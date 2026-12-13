@@ -13,9 +13,6 @@ const dialogoCantidad = document.querySelector('.dialogo-cantidad');
 const dialogoTotal = document.querySelector('.dialogo-total');
 const botonVolver = document.querySelector('.boton-volver');
 
-const resolverPortada = (ruta) =>
-  ruta.startsWith('http') ? ruta : `../${ruta}`;
-
 const obtenerItems = () =>
   obtenerCarrito()
     .map((item) => ({
