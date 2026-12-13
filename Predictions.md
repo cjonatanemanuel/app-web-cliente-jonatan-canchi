@@ -128,3 +128,12 @@
     (dialog) con un check verde, "¡Gracias por tu compra!", un número de
     pedido, la cantidad de historietas y el total pagado; al cerrarlo, el
     carrito se vacía y vuelvo al inicio con la burbuja en 0.
+
+13. Favoritos: espero que cada card (de novedades y del catálogo) tenga un
+    corazón arriba a la derecha de la portada. Al tocarlo se rellena de
+    rojo y al volver a tocarlo se vacía. En DevTools → Application → Local
+    Storage aparece la clave micomic-favoritos con un array de ids. Al
+    recargar, los corazones siguen marcados. En el panel de filtros hay un
+    checkbox "Solo favoritos" que muestra solo los marcados y se combina con
+    el buscador y los demás filtros; "Limpiar filtros" también lo destilda.
+    Agregar al carrito sigue funcionando igual.
