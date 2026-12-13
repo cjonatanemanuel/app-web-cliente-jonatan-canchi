@@ -388,6 +388,17 @@ main {
   background-color: var(--color-texto-oscuro);
 }
 
+.mensaje-estado {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding-block: var(--espacio-grande);
+  color: var(--color-texto-gris);
+}
+
+.mensaje-error {
+  color: var(--color-acento);
+}
+
 .pie {
   background-color: var(--color-superficie);
   border-top: 3px solid var(--color-acento);
