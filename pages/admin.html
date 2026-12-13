@@ -148,9 +148,14 @@
                 <input type="checkbox" id="producto-novedad" name="novedad" />
                 <label for="producto-novedad">Marcar como novedad</label>
               </div>
-              <button type="submit" class="boton-guardar">
-                Agregar producto
-              </button>
+              <div class="form-botones campo-ancho">
+                <button type="submit" class="boton-guardar">
+                  Agregar producto
+                </button>
+                <button type="button" class="boton-cancelar" hidden>
+                  Cancelar
+                </button>
+              </div>
               <p
                 class="mensaje-producto campo-ancho"
                 aria-live="polite"
@@ -169,6 +174,7 @@
                   <th scope="col">Colección</th>
                   <th scope="col">Precio</th>
                   <th scope="col">Novedad</th>
+                  <th scope="col">Acciones</th>
                 </tr>
               </thead>
               <tbody></tbody>

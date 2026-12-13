@@ -867,6 +867,53 @@ main {
   font-weight: 600;
 }
 
+.admin-alta {
+  scroll-margin-top: 140px;
+}
+
+.form-botones {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-medio);
+}
+
+.boton-cancelar {
+  background-color: transparent;
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto-oscuro);
+  font-family: var(--fuente-titulos);
+  text-transform: uppercase;
+  padding: 0.7rem var(--espacio-grande);
+}
+
+.tabla-acciones {
+  white-space: nowrap;
+}
+
+.tabla-acciones button + button {
+  margin-left: var(--espacio-chico);
+}
+
+.boton-editar {
+  background-color: transparent;
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto-oscuro);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.boton-editar:hover {
+  border-color: var(--color-texto-oscuro);
+}
+
+.boton-eliminar {
+  background-color: transparent;
+  color: var(--color-acento);
+  text-decoration: underline;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
+}
+
 .pie {
   background-color: var(--color-superficie);
   border-top: 3px solid var(--color-acento);
