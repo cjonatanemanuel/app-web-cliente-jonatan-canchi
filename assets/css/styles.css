@@ -313,6 +313,7 @@ main {
 }
 
 .card-producto {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr;
   grid-template-rows: auto auto 1fr auto auto;
@@ -361,6 +362,42 @@ main {
   text-transform: uppercase;
   font-size: 0.75rem;
   padding: calc(var(--espacio-chico) / 2) var(--espacio-chico);
+}
+
+.card-favorito {
+  position: absolute;
+  top: calc(0.75rem + var(--espacio-chico));
+  right: calc(0.75rem + var(--espacio-chico));
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--color-acento);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.card-favorito:hover {
+  transform: scale(1.1);
+}
+
+.card-favorito svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+}
+
+.card-favorito[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.card-favorito:focus-visible {
+  outline: 2px solid var(--color-acento);
 }
 
 .card-titulo {

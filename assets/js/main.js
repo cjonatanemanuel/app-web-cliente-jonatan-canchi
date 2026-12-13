@@ -27,6 +27,41 @@ const crearCard = (producto, mostrarBadge) => {
 
   card.append(enlacePortada);
 
+  const favorito = esFavorito(producto.id);
+
+  const botonFavorito = document.createElement('button');
+  botonFavorito.type = 'button';
+  botonFavorito.className = 'card-favorito';
+  botonFavorito.dataset.id = producto.id;
+  botonFavorito.setAttribute('aria-pressed', String(favorito));
+  botonFavorito.setAttribute(
+    'aria-label',
+    favorito ? 'Quitar de favoritos' : 'Agregar a favoritos',
+  );
+
+  const iconoCorazon = document.createElementNS(
+    'http://www.w3.org/2000/svg',
+    'svg',
+  );
+  iconoCorazon.setAttribute('viewBox', '0 0 24 24');
+  iconoCorazon.setAttribute('stroke', 'currentColor');
+  iconoCorazon.setAttribute('stroke-width', '2');
+  iconoCorazon.setAttribute('fill', 'none');
+  iconoCorazon.setAttribute('aria-hidden', 'true');
+
+  const trazoCorazon = document.createElementNS(
+    'http://www.w3.org/2000/svg',
+    'path',
+  );
+  trazoCorazon.setAttribute(
+    'd',
+    'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z',
+  );
+
+  iconoCorazon.append(trazoCorazon);
+  botonFavorito.append(iconoCorazon);
+  card.append(botonFavorito);
+
   const titulo = document.createElement('h3');
   titulo.className = 'card-titulo';
 
@@ -70,6 +105,7 @@ const buscador = document.querySelector('#buscador');
 const formFiltros = document.querySelector('.filtros form');
 const precioMinimo = document.querySelector('#precio-minimo');
 const precioMaximo = document.querySelector('#precio-maximo');
+const soloFavoritos = document.querySelector('#solo-favoritos');
 
 const mostrarMensaje = (contenedor, texto, esError = false) => {
   contenedor.replaceChildren();
@@ -118,9 +154,15 @@ const actualizarCatalogo = () => {
 
     const coincideMinimo = minimo === null || producto.precio >= minimo;
     const coincideMaximo = maximo === null || producto.precio <= maximo;
+    const coincideFavorito =
+      !soloFavoritos.checked || esFavorito(producto.id);
 
     return (
-      coincideTitulo && coincideColeccion && coincideMinimo && coincideMaximo
+      coincideTitulo &&
+      coincideColeccion &&
+      coincideMinimo &&
+      coincideMaximo &&
+      coincideFavorito
     );
   });
 
@@ -154,6 +196,31 @@ const iniciarFiltros = () => {
 
 const iniciarBotonesCarrito = () => {
   const manejarClick = (evento) => {
+    const botonFavorito = evento.target.closest('.card-favorito');
+
+    if (botonFavorito) {
+      const id = Number(botonFavorito.dataset.id);
+      const esAhoraFavorito = alternarFavorito(id);
+
+      document
+        .querySelectorAll(`.card-favorito[data-id="${id}"]`)
+        .forEach((boton) => {
+          boton.setAttribute('aria-pressed', String(esAhoraFavorito));
+          boton.setAttribute(
+            'aria-label',
+            esAhoraFavorito
+              ? 'Quitar de favoritos'
+              : 'Agregar a favoritos',
+          );
+        });
+
+      if (soloFavoritos.checked) {
+        actualizarCatalogo();
+      }
+
+      return;
+    }
+
     const boton = evento.target.closest('.card-boton');
 
     if (!boton) {
