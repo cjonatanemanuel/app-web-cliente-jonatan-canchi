@@ -38,3 +38,13 @@ los corregí.
   elemento equivocado.
 - **Corrección:** agregué las clases `cabecera-logo` y `cabecera-carrito` en el
   HTML y las usé en el CSS en lugar de los selectores por posición.
+
+## 5. Ancho aplicado a todos los inputs de los filtros (PR #7)
+- **Qué generó:** `.filtros input { width: 100%; }`, tal como lo pedí en el
+  prompt.
+- **Problema:** el selector alcanza a todos los `input` del aside, también a
+  los checkbox de colección. Cada checkbox quedó ocupando una fila entera,
+  centrado y con su etiqueta abajo. El error estuvo en mi prompt: pedí "los
+  input de .filtros" sin aclarar el tipo, y la IA lo aplicó al pie de la letra.
+- **Corrección:** usé un selector de atributo, `.filtros input[type="number"]`,
+  para que el ancho se aplique solo a los campos de precio.
