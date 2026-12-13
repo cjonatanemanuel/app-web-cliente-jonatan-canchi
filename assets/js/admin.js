@@ -10,6 +10,9 @@ const tablaContenedor = document.querySelector('.tabla-contenedor');
 const tablaProductos = document.querySelector('.tabla-productos');
 const tablaCuerpo = tablaProductos.querySelector('tbody');
 const tablaCaption = tablaProductos.querySelector('caption');
+const formProducto = document.querySelector('#form-producto');
+const mensajeProducto = document.querySelector('.mensaje-producto');
+const botonGuardar = document.querySelector('.boton-guardar');
 
 const crearFilaProducto = (producto) => {
   const fila = document.createElement('tr');
@@ -116,4 +119,52 @@ botonCerrarSesion.addEventListener('click', async () => {
   seccionPanel.hidden = true;
   seccionLogin.hidden = false;
   document.querySelector('#login-email').focus();
+});
+
+formProducto.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+
+  const textoOriginal = botonGuardar.textContent;
+  const titulo = document.querySelector('#producto-titulo').value.trim();
+  const coleccion = document.querySelector('#producto-coleccion').value;
+  const precio = Number(document.querySelector('#producto-precio').value);
+  const portada = document.querySelector('#producto-portada').value.trim();
+  const descripcionTexto = document
+    .querySelector('#producto-descripcion')
+    .value.trim();
+  const descripcion = descripcionTexto || null;
+  const novedad = document.querySelector('#producto-novedad').checked;
+
+  mensajeProducto.textContent = '';
+  mensajeProducto.classList.remove('mensaje-exito', 'mensaje-error');
+
+  botonGuardar.disabled = true;
+  botonGuardar.textContent = 'Guardando…';
+
+  try {
+    const producto = await crearProducto({
+      titulo,
+      coleccion,
+      precio,
+      portada,
+      novedad,
+      descripcion,
+    });
+
+    mensajeProducto.textContent = `Producto agregado: ${producto.titulo}`;
+    mensajeProducto.classList.add('mensaje-exito');
+    formProducto.reset();
+    renderizarTabla();
+  } catch (error) {
+    console.error(error);
+
+    mensajeProducto.textContent =
+      error instanceof TypeError
+        ? 'No pudimos conectar con el servidor. Intentá de nuevo.'
+        : error.message;
+    mensajeProducto.classList.add('mensaje-error');
+  } finally {
+    botonGuardar.disabled = false;
+    botonGuardar.textContent = textoOriginal;
+  }
 });
