@@ -48,3 +48,18 @@ los corregí.
   input de .filtros" sin aclarar el tipo, y la IA lo aplicó al pie de la letra.
 - **Corrección:** usé un selector de atributo, `.filtros input[type="number"]`,
   para que el ancho se aplique solo a los campos de precio.
+
+## 6. Regla CSS repetida en lugar de modificar la existente (PR #17)
+- **Qué generó:** una regla nueva `.admin-alta { scroll-margin-top: 140px; }`
+  al final de los estilos del admin, aunque ya existía una regla `.admin-alta`
+  más arriba en el archivo.
+- **Problema:** el mismo selector quedó en dos lugares. Funcionaba, porque el
+  navegador combina las dos reglas, pero quien busque los estilos de
+  `.admin-alta` encuentra la primera y no ve el `scroll-margin-top`. El error
+  estuvo en mi prompt: pedí "después de la regla .mensaje-exito, agregá
+  .admin-alta con scroll-margin-top" y esta vez no incluí la restricción
+  "modificá la regla existente en lugar de repetirla". La IA lo hizo al pie
+  de la letra.
+- **Corrección:** moví `scroll-margin-top: 140px` a la regla `.admin-alta`
+  original y borré la repetida. Cuando un prompt toque una regla que ya
+  existe, lo tengo que decir explícitamente.
