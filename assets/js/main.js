@@ -1,7 +1,5 @@
 let productos = [];
 
-const formatearPrecio = (precio) => `$${precio.toLocaleString('es-AR')}`;
-
 const crearCard = (producto, mostrarBadge) => {
   const card = document.createElement('article');
   card.className = 'card-producto';

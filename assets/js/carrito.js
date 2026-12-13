@@ -1,5 +1,7 @@
 const CLAVE_CARRITO = 'micomic-carrito';
 
+const formatearPrecio = (precio) => `$${precio.toLocaleString('es-AR')}`;
+
 const obtenerCarrito = () => leer(CLAVE_CARRITO, []);
 
 const contarUnidades = (carrito) =>
@@ -26,6 +28,37 @@ const agregarAlCarrito = (id) => {
   }
 
   guardar(CLAVE_CARRITO, carrito);
+  actualizarContador();
+};
+
+const cambiarCantidad = (id, diferencia) => {
+  const carrito = obtenerCarrito();
+  const producto = carrito.find((item) => item.id === id);
+
+  if (!producto) {
+    return;
+  }
+
+  producto.cantidad += diferencia;
+
+  const actualizado =
+    producto.cantidad > 0
+      ? carrito
+      : carrito.filter((item) => item.id !== id);
+
+  guardar(CLAVE_CARRITO, actualizado);
+  actualizarContador();
+};
+
+const eliminarDelCarrito = (id) => {
+  const carrito = obtenerCarrito().filter((item) => item.id !== id);
+
+  guardar(CLAVE_CARRITO, carrito);
+  actualizarContador();
+};
+
+const vaciarCarrito = () => {
+  guardar(CLAVE_CARRITO, []);
   actualizarContador();
 };
 
