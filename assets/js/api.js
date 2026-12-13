@@ -20,3 +20,26 @@ const obtenerProductos = async () => {
 
   return respuesta.json();
 };
+
+const crearProducto = async (producto) => {
+  const respuesta = await fetch(`${SUPABASE_URL}/rest/v1/productos`, {
+    method: 'POST',
+    headers: {
+      ...headersAutenticados(),
+      Prefer: 'return=representation',
+    },
+    body: JSON.stringify(producto),
+  });
+
+  if (respuesta.status === 401) {
+    throw new Error('Tu sesión venció. Volvé a iniciar sesión.');
+  }
+
+  if (!respuesta.ok) {
+    throw new Error('No pudimos guardar el producto. Intentá de nuevo.');
+  }
+
+  const [productoCreado] = await respuesta.json();
+
+  return productoCreado;
+};
