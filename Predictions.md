@@ -137,3 +137,15 @@
     checkbox "Solo favoritos" que muestra solo los marcados y se combina con
     el buscador y los demás filtros; "Limpiar filtros" también lo destilda.
     Agregar al carrito sigue funcionando igual.
+
+14. Login del administrador: espero que en el footer de todas las páginas
+    aparezca un link "Administrar" que lleve a pages/admin.html, con el
+    mismo header y footer. Ahí hay un formulario con email y contraseña:
+    si los dejo vacíos o el email no tiene formato válido, el navegador no
+    deja enviar. Si los datos son incorrectos, aparece "Email o contraseña
+    incorrectos" sin recargar la página. Si son correctos, el formulario
+    desaparece y se ve "Sesión iniciada como" con mi email y un botón
+    "Cerrar sesión", que vuelve a mostrar el login. En Network se ve el
+    POST a /auth/v1/token. El token no se guarda en localStorage ni en
+    sessionStorage, así que al recargar la página tengo que volver a
+    iniciar sesión.

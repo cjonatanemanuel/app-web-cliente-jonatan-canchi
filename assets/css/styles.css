@@ -32,6 +32,10 @@ body {
   color: var(--color-texto);
   font-family: var(--fuente-texto);
   line-height: 1.6;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
 h1,
@@ -152,6 +156,7 @@ img {
 main {
   background-color: var(--color-fondo-claro);
   color: var(--color-texto-oscuro);
+  flex: 1;
 }
 
 .banner {
@@ -282,7 +287,8 @@ main {
 }
 
 .filtros input[type="number"],
-.filtros input[type="search"] {
+.filtros input[type="search"],
+.admin input {
   width: 100%;
   padding: 0.4rem var(--espacio-chico);
   border: 1px solid var(--color-borde);
@@ -291,7 +297,8 @@ main {
 }
 
 .filtros input[type="number"]:focus-visible,
-.filtros input[type="search"]:focus-visible {
+.filtros input[type="search"]:focus-visible,
+.admin input:focus-visible {
   outline: 2px solid var(--color-acento);
   outline-offset: 1px;
 }
@@ -648,6 +655,80 @@ main {
   margin-top: var(--espacio-medio);
   font-family: var(--fuente-titulos);
   text-transform: uppercase;
+}
+
+.admin {
+  padding-block: 3rem;
+}
+
+.admin h1 {
+  font-size: 2rem;
+  margin-bottom: var(--espacio-medio);
+}
+
+.admin-login,
+.admin-panel {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+}
+
+.admin-login {
+  max-width: 400px;
+  margin-inline: auto;
+  padding: var(--espacio-grande);
+  display: grid;
+  gap: var(--espacio-medio);
+}
+
+.admin-login form {
+  display: grid;
+  gap: var(--espacio-chico);
+}
+
+.admin-login label {
+  font-family: var(--fuente-titulos);
+  text-transform: uppercase;
+}
+
+.admin input:user-invalid {
+  border-color: var(--color-acento);
+}
+
+.boton-ingresar {
+  width: 100%;
+  font-family: var(--fuente-titulos);
+  text-transform: uppercase;
+  padding: 0.8rem;
+}
+
+.boton-ingresar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mensaje-login {
+  color: var(--color-acento);
+  min-height: 1.5rem;
+}
+
+.admin-login[hidden],
+.admin-panel[hidden] {
+  display: none;
+}
+
+.admin-panel {
+  padding: var(--espacio-grande);
+  display: grid;
+  gap: var(--espacio-medio);
+}
+
+.boton-cerrar-sesion {
+  justify-self: start;
+  padding: var(--espacio-chico) var(--espacio-medio);
+  background-color: transparent;
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto-oscuro);
 }
 
 .pie {
