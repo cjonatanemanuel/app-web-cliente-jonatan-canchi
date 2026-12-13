@@ -58,3 +58,16 @@
    cards de ejemplo del HTML desaparecen y ya no hay imágenes rotas ni errores
    en la consola. Las cards todavía no tienen estilos y el botón todavía no
    hace nada.
+
+
+7. Estilos del catálogo: espero que la zona de Novedades y Catálogo tenga
+   fondo claro con texto oscuro, mientras el header, el banner y el footer
+   siguen oscuros, y que el corte diagonal del banner deje ver el fondo claro.
+   Novedades muestra sus 4 historietas en una fila, y el catálogo queda en dos
+   columnas: los filtros a la izquierda y las 16 cards en filas de 4 a la
+   derecha. Cada card muestra la portada en proporción 2:3 con sombra, el
+   título en mayúsculas oscuro, la colección en gris, y abajo el precio y el
+   botón alineados en la misma línea en todas las cards de la fila, aunque un
+   título ocupe dos renglones. El badge "Nuevo" queda sobre la esquina de la
+   portada. Al pasar el mouse, la portada sube un poco con una transición.
+   Los controles de los filtros todavía no tienen estilos propios.
