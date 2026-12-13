@@ -84,6 +84,16 @@
       <section id="catalogo" class="catalogo contenedor">
         <h2>Catálogo</h2>
         <aside class="filtros">
+          <div class="buscador">
+            <label for="buscador">Buscar</label>
+            <input
+              type="search"
+              id="buscador"
+              name="buscador"
+              placeholder="Ej: Spider-Man"
+              autocomplete="off"
+            />
+          </div>
           <form>
             <fieldset>
               <legend>Colección</legend>
@@ -133,7 +143,7 @@
                 min="0"
               />
             </fieldset>
-            <button type="submit">Aplicar filtros</button>
+            <button type="button" class="boton-limpiar">Limpiar filtros</button>
           </form>
         </aside>
         <div class="lista-productos"></div>
