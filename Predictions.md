@@ -71,3 +71,14 @@
    título ocupe dos renglones. El badge "Nuevo" queda sobre la esquina de la
    portada. Al pasar el mouse, la portada sube un poco con una transición.
    Los controles de los filtros todavía no tienen estilos propios.
+
+8. Cards con borde y estilos de los filtros: espero que cada card tenga fondo
+   blanco, un borde gris fino y esquinas apenas redondeadas, con el precio
+   arriba y el botón "Agregar al carrito" abajo ocupando todo el ancho. El
+   panel de filtros se ve como las cards (fondo blanco y borde), con
+   "Colección" y "Precio" como títulos de sección. Los checkboxes quedan uno
+   debajo del otro, cada uno al lado de su nombre y en el color rojo de la
+   marca. Los campos de precio tienen borde y, al enfocarlos con el teclado,
+   se marcan con el color de acento; si escribo un número negativo, el campo
+   se pone en rojo. El botón "Aplicar filtros" ocupa todo el ancho del panel.
+   Los filtros todavía no filtran.
