@@ -154,6 +154,26 @@ const iniciarFiltros = () => {
   });
 };
 
+const iniciarBotonesCarrito = () => {
+  const manejarClick = (evento) => {
+    const boton = evento.target.closest('.card-boton');
+
+    if (!boton) {
+      return;
+    }
+
+    agregarAlCarrito(Number(boton.dataset.id));
+
+    boton.textContent = '¡Agregado!';
+    setTimeout(() => {
+      boton.textContent = 'Agregar al carrito';
+    }, 1000);
+  };
+
+  listaNovedades.addEventListener('click', manejarClick);
+  listaProductos.addEventListener('click', manejarClick);
+};
+
 const iniciarCatalogo = async () => {
   mostrarMensaje(listaNovedades, 'Cargando historietas…');
   mostrarMensaje(listaProductos, 'Cargando historietas…');
@@ -179,5 +199,6 @@ const iniciarCatalogo = async () => {
 };
 
 iniciarFiltros();
+iniciarBotonesCarrito();
 iniciarCatalogo();
 
