@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administración | MICOMIC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/config.js" defer></script>
+    <script src="../assets/js/storage.js" defer></script>
+    <script src="../assets/js/carrito.js" defer></script>
+    <script src="../assets/js/auth.js" defer></script>
+    <script src="../assets/js/admin.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="cabecera-superior">
+        <a href="../index.html" class="cabecera-logo">
+          <img
+            src="../assets/img/logo-micomic.png"
+            alt="MICOMIC"
+            width="140"
+            height="56"
+          />
+        </a>
+        <a href="carrito.html" class="cabecera-carrito" aria-label="Ver carrito">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path
+              d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+            ></path>
+          </svg>
+          <span class="carrito-contador" aria-live="polite">0</span>
+        </a>
+      </div>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="../index.html#novedades">Novedades</a></li>
+          <li><a href="../index.html#catalogo">Catálogo</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="admin contenedor">
+        <h1>Panel de administración</h1>
+        <div id="seccion-login" class="admin-login">
+          <h2>Iniciar sesión</h2>
+          <form id="form-login">
+            <label for="login-email">Email</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              required
+              autocomplete="username"
+            />
+            <label for="login-password">Contraseña</label>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              required
+              minlength="6"
+              autocomplete="current-password"
+            />
+            <button type="submit" class="boton-ingresar">Ingresar</button>
+            <p class="mensaje-login" aria-live="polite"></p>
+          </form>
+        </div>
+        <div id="seccion-panel" class="admin-panel" hidden>
+          <p>Sesión iniciada como <strong id="usuario-email"></strong></p>
+          <p>Desde acá vas a gestionar los productos del catálogo.</p>
+          <button type="button" class="boton-cerrar-sesion">
+            Cerrar sesión
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor pie-contenido">
+        <p class="pie-marca">MICOMIC</p>
+        <nav aria-label="Enlaces del pie">
+          <ul>
+            <li><a href="../index.html#novedades">Novedades</a></li>
+            <li><a href="../index.html#catalogo">Catálogo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="admin.html">Administrar</a></li>
+          </ul>
+        </nav>
+        <p class="pie-copyright">© 2026 MICOMIC</p>
+      </div>
+    </footer>
+  </body>
+</html>
