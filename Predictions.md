@@ -149,3 +149,15 @@
     POST a /auth/v1/token. El token no se guarda en localStorage ni en
     sessionStorage, así que al recargar la página tengo que volver a
     iniciar sesión.
+
+15. Listado de productos en el admin: espero que al iniciar sesión en
+    pages/admin.html, debajo del botón "Cerrar sesión", aparezca primero
+    "Cargando productos…" y después una tabla con el título "Productos del
+    catálogo (16)" y las columnas ID, Portada, Título, Colección, Precio y
+    Novedad. Hay una fila por producto, con la miniatura de la portada, el
+    precio con formato ($14.999) y "Sí" o "No" en novedad. En Network se ve
+    el GET a /rest/v1/productos. Si bloqueo ese pedido en DevTools, aparece
+    un mensaje de error en lugar de la tabla y el login no muestra ningún
+    error. Si cierro sesión y vuelvo a entrar, la tabla se carga de nuevo
+    sin filas repetidas. La página del carrito sigue mostrando las portadas
+    igual que antes, aunque resolverPortada se haya movido a api.js.

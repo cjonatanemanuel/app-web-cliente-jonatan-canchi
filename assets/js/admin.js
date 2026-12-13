@@ -5,6 +5,78 @@ const usuarioEmail = document.querySelector('#usuario-email');
 const mensajeLogin = document.querySelector('.mensaje-login');
 const botonIngresar = document.querySelector('.boton-ingresar');
 const botonCerrarSesion = document.querySelector('.boton-cerrar-sesion');
+const mensajeTabla = document.querySelector('.mensaje-tabla');
+const tablaContenedor = document.querySelector('.tabla-contenedor');
+const tablaProductos = document.querySelector('.tabla-productos');
+const tablaCuerpo = tablaProductos.querySelector('tbody');
+const tablaCaption = tablaProductos.querySelector('caption');
+
+const crearFilaProducto = (producto) => {
+  const fila = document.createElement('tr');
+
+  const celdaId = document.createElement('td');
+  celdaId.className = 'tabla-id';
+  celdaId.textContent = producto.id;
+
+  const celdaPortada = document.createElement('td');
+
+  const portada = document.createElement('img');
+  portada.className = 'tabla-miniatura';
+  portada.src = resolverPortada(producto.portada);
+  portada.alt = '';
+  portada.width = 40;
+  portada.height = 60;
+  portada.loading = 'lazy';
+
+  celdaPortada.append(portada);
+
+  const celdaTitulo = document.createElement('th');
+  celdaTitulo.scope = 'row';
+  celdaTitulo.textContent = producto.titulo;
+
+  const celdaColeccion = document.createElement('td');
+  celdaColeccion.textContent = producto.coleccion;
+
+  const celdaPrecio = document.createElement('td');
+  celdaPrecio.textContent = formatearPrecio(producto.precio);
+
+  const celdaNovedad = document.createElement('td');
+  celdaNovedad.textContent = producto.novedad ? 'Sí' : 'No';
+
+  fila.append(
+    celdaId,
+    celdaPortada,
+    celdaTitulo,
+    celdaColeccion,
+    celdaPrecio,
+    celdaNovedad,
+  );
+
+  return fila;
+};
+
+const renderizarTabla = async () => {
+  tablaContenedor.hidden = true;
+  mensajeTabla.hidden = false;
+  mensajeTabla.textContent = 'Cargando productos…';
+  mensajeTabla.classList.remove('mensaje-error');
+
+  try {
+    const productos = await obtenerProductos();
+
+    tablaCuerpo.replaceChildren(...productos.map(crearFilaProducto));
+    tablaCaption.textContent = `Productos del catálogo (${productos.length})`;
+
+    tablaContenedor.hidden = false;
+    mensajeTabla.hidden = true;
+  } catch (error) {
+    console.error(error);
+
+    mensajeTabla.textContent =
+      'No pudimos cargar los productos. Intentá de nuevo más tarde.';
+    mensajeTabla.classList.add('mensaje-error');
+  }
+};
 
 formLogin.addEventListener('submit', async (evento) => {
   evento.preventDefault();
@@ -24,6 +96,7 @@ formLogin.addEventListener('submit', async (evento) => {
     seccionPanel.hidden = false;
     usuarioEmail.textContent = sesion.user.email;
     formLogin.reset();
+    renderizarTabla();
   } catch (error) {
     console.error(error);
 

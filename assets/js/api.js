@@ -3,6 +3,11 @@ const headersBase = {
   Authorization: `Bearer ${SUPABASE_KEY}`,
 };
 
+// Resuelve la portada para las páginas dentro de pages/: antepone "../" a las
+// rutas relativas. Las URL completas no se modifican.
+const resolverPortada = (ruta) =>
+  ruta.startsWith('http') ? ruta : `../${ruta}`;
+
 const obtenerProductos = async () => {
   const respuesta = await fetch(
     `${SUPABASE_URL}/rest/v1/productos?select=*&order=id.asc`,
