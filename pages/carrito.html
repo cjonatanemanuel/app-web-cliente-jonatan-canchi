@@ -1,12 +1,137 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carrito | MICOMIC</title>
-  <link rel="stylesheet" href="../assets/css/styles.css">
-</head>
-<body>
-  <h1>Carrito</h1>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrito | MICOMIC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <script src="../assets/js/config.js" defer></script>
+    <script src="../assets/js/api.js" defer></script>
+    <script src="../assets/js/storage.js" defer></script>
+    <script src="../assets/js/carrito.js" defer></script>
+    <script src="../assets/js/carrito-pagina.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="cabecera-superior">
+        <a href="../index.html" class="cabecera-logo">
+          <img
+            src="../assets/img/logo-micomic.png"
+            alt="MICOMIC"
+            width="140"
+            height="56"
+          />
+        </a>
+        <a href="carrito.html" class="cabecera-carrito" aria-label="Ver carrito">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path
+              d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+            ></path>
+          </svg>
+          <span class="carrito-contador" aria-live="polite">0</span>
+        </a>
+      </div>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="../index.html#novedades">Novedades</a></li>
+          <li><a href="../index.html#catalogo">Catálogo</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="carrito contenedor">
+        <h1>Tu carrito</h1>
+        <div class="carrito-grid">
+          <div class="lista-carrito"></div>
+          <aside class="resumen">
+            <h2>Resumen</h2>
+            <div class="resumen-linea">
+              <span>Productos (<span class="resumen-unidades">0</span>)</span>
+              <span class="resumen-importe">$0</span>
+            </div>
+            <div class="resumen-linea">
+              <span>Envío</span>
+              <span>Gratis</span>
+            </div>
+            <div class="resumen-linea resumen-total">
+              <span>Total</span>
+              <span class="resumen-total-importe">$0</span>
+            </div>
+            <button type="button" class="boton-finalizar">Finalizar compra</button>
+            <button type="button" class="boton-vaciar">Vaciar carrito</button>
+            <a href="../index.html#catalogo">Seguir comprando</a>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="dialogo-compra">
+      <div class="dialogo-check">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </div>
+      <h2>¡Gracias por tu compra!</h2>
+      <p class="dialogo-pedido"></p>
+      <div class="dialogo-resumen">
+        <div class="dialogo-fila">
+          <span>Historietas</span>
+          <span class="dialogo-cantidad"></span>
+        </div>
+        <div class="dialogo-fila">
+          <span>Total pagado</span>
+          <span class="dialogo-total"></span>
+        </div>
+      </div>
+      <p>Te enviamos el detalle de tu pedido por email.</p>
+      <button type="button" class="boton-volver">Volver al inicio</button>
+    </dialog>
+
+    <footer class="pie">
+      <div class="contenedor pie-contenido">
+        <p class="pie-marca">MICOMIC</p>
+        <nav aria-label="Enlaces del pie">
+          <ul>
+            <li><a href="../index.html#novedades">Novedades</a></li>
+            <li><a href="../index.html#catalogo">Catálogo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </nav>
+        <p class="pie-copyright">© 2026 MICOMIC</p>
+      </div>
+    </footer>
+  </body>
 </html>
