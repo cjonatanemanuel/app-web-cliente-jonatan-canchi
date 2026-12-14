@@ -223,3 +223,17 @@
     ancho de computadora (1280 px), todo se ve igual que antes de este
     PR: filtros a la izquierda, cuatro cards por fila y el resumen del
     carrito fijo al costado.
+
+20. Menú hamburguesa y filtros desplegables: espero que en DevTools, con
+    un ancho de celular, el header muestre a la izquierda un botón con
+    tres líneas y que los links del menú no se vean. Al tocarlo, el menú
+    se abre debajo del header con los links uno debajo del otro, el
+    ícono cambia a una X y en Elements el botón pasa a tener
+    aria-expanded="true". Al tocar la X o un link, el menú se cierra.
+    Funciona igual en el inicio, el carrito, el contacto y el admin. En
+    el catálogo, debajo del buscador aparece un botón "Filtros" con una
+    flecha: los filtros arrancan ocultos, y al tocarlo se despliegan y la
+    flecha gira. Con un ancho de tablet, el botón del menú desaparece y
+    los links vuelven a verse en una fila, pero los filtros siguen
+    desplegables. En la computadora no se ve ninguno de los dos botones
+    y todo queda como antes de este PR. La consola no muestra errores.
