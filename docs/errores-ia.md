@@ -63,3 +63,17 @@ los corregí.
 - **Corrección:** moví `scroll-margin-top: 140px` a la regla `.admin-alta`
   original y borré la repetida. Cuando un prompt toque una regla que ya
   existe, lo tengo que decir explícitamente.
+
+## 7. Afirmación falsa sobre un archivo del proyecto (PR #20)
+- **Qué generó:** el código del menú hamburguesa y de los filtros desplegables
+  estaba bien, pero en el resumen final OpenCode afirmó que
+  `pages/producto.html` tenía un header sin el botón del menú y que, con la
+  nueva regla `.cabecera nav { display: none; }`, su nav iba a quedar oculto
+  en celular. Además, ofreció actualizar ese archivo.
+- **Problema:** `pages/producto.html` todavía es un esqueleto con solo un
+  `h1`: no tiene header ni nav, así que la regla no lo afecta. La IA describió
+  un problema que no existía, y si aceptaba su ofrecimiento iba a tocar un
+  archivo que estaba fuera del alcance del PR.
+- **Corrección:** no acepté el ofrecimiento. Abrí el archivo para comprobarlo
+  y verifiqué con `git status` que no se había modificado. No hubo que cambiar
+  código: lo que la IA dice sobre el proyecto también hay que verificarlo.

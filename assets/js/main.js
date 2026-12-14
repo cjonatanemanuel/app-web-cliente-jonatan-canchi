@@ -178,6 +178,12 @@ const actualizarCatalogo = () => {
 };
 
 const iniciarFiltros = () => {
+  const botonFiltros = document.querySelector('.boton-filtros');
+
+  botonFiltros.addEventListener('click', () => {
+    alternarDesplegable(botonFiltros, formFiltros);
+  });
+
   buscador.addEventListener('input', actualizarCatalogo);
   formFiltros.addEventListener('input', actualizarCatalogo);
 
