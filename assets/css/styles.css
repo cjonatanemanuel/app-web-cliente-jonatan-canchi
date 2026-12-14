@@ -1448,7 +1448,7 @@ main {
     display: table-row-group;
   }
 
-    .tabla-productos tbody tr {
+  .tabla-productos tbody tr {
     display: table-row;
     border: none;
   }
