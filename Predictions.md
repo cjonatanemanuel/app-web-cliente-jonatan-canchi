@@ -193,3 +193,18 @@
     productos?id=eq.17 con estado 204. Después de eliminar los productos
     de prueba 17 y 18, la tabla vuelve a "Productos del catálogo (16)" y
     el catálogo del inicio tampoco los muestra.
+
+18. Página de contacto: espero que pages/contacto.html tenga el mismo
+    header y footer que las demás páginas, con la burbuja del carrito
+    mostrando la cantidad guardada. Debajo del título "Contacto" aparece
+    un formulario con nombre y email en dos columnas, un asunto que se
+    elige de una lista y un mensaje con la ayuda "Mínimo 20 caracteres".
+    A la derecha hay una card "Atención al cliente" con el email, el
+    horario y el tiempo de respuesta. Si intento enviar con campos
+    vacíos, con un email sin arroba o con un mensaje de menos de veinte
+    caracteres, el navegador no deja y el campo se marca en rojo recién
+    después de tocarlo. Al completar todo y tocar "Enviar mensaje", la
+    página no se recarga, aparece en verde "¡Gracias, Nombre! Te vamos a
+    responder a email" con los datos que escribí, y el formulario se
+    vacía. En Network no aparece ningún pedido al enviar, porque el
+    envío es simulado.
