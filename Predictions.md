@@ -31,7 +31,7 @@
    arriba al hacer scroll (sticky, con z-index), y al hacer clic en Novedades
    o Catálogo la sección no queda tapada por el header.
 
-   5. Banner, contenedor y footer: espero que el banner ocupe gran parte de la
+5. Banner, contenedor y footer: espero que el banner ocupe gran parte de la
    primera pantalla, con el collage de portadas a la derecha fundiéndose en
    negro hacia la izquierda, donde va el texto: una línea chica con letras
    espaciadas, el título grande (que se achica solo en pantallas chicas, sin
@@ -46,7 +46,7 @@
    lugar, y al hacer clic en Novedades o Catálogo la sección sigue sin quedar
    tapada por el header.
 
-   6. Datos y render del catálogo: espero que exista assets/js/productos.js con
+6. Datos y render del catálogo: espero que exista assets/js/productos.js con
    un array de 16 productos (id, titulo, coleccion, precio, portada, novedad y
    descripcion) y un assets/js/main.js, los dos cargados con defer. Al abrir
    la página, Novedades muestra solo las 4 historietas marcadas como novedad y
@@ -108,8 +108,8 @@
 
 11. Agregar al carrito: espero que al tocar "Agregar al carrito" en
     cualquier card (de novedades o del catálogo), el botón cambie a
-    "¡Agregado!" por un segundo y la burbuja del carrito en el header sume
-    1. Si agrego dos veces la misma historieta, la burbuja sigue sumando
+    "¡Agregado!" por un segundo y la burbuja del carrito en el header sume 1.
+    Si agrego dos veces la misma historieta, la burbuja sigue sumando
     (cuenta unidades). En DevTools → Application → Local Storage aparece la
     clave micomic-carrito con un array de objetos con id y cantidad. Si
     recargo la página, la burbuja mantiene el número. Agregar sigue
