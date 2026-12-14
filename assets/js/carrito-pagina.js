@@ -45,7 +45,7 @@ const crearFila = (item) => {
   const info = document.createElement('div');
   info.className = 'fila-info';
 
-  const titulo = document.createElement('h3');
+  const titulo = document.createElement('h2');
   titulo.textContent = producto.titulo;
 
   const coleccion = document.createElement('p');

@@ -14,7 +14,20 @@ const actualizarContador = () => {
     return;
   }
 
-  contador.textContent = contarUnidades(obtenerCarrito());
+  const unidades = contarUnidades(obtenerCarrito());
+
+  contador.textContent = unidades;
+
+  const enlace = contador.closest('.cabecera-carrito');
+
+  if (enlace) {
+    enlace.setAttribute(
+      'aria-label',
+      unidades === 1
+        ? `Ver carrito (${unidades} producto)`
+        : `Ver carrito (${unidades} productos)`,
+    );
+  }
 };
 
 const agregarAlCarrito = (id) => {
