@@ -21,6 +21,21 @@ const obtenerProductos = async () => {
   return respuesta.json();
 };
 
+const obtenerProductoPorId = async (id) => {
+  const respuesta = await fetch(
+    `${SUPABASE_URL}/rest/v1/productos?select=*&id=eq.${id}`,
+    { headers: headersBase },
+  );
+
+  if (!respuesta.ok) {
+    throw new Error(`Error ${respuesta.status} al obtener el producto`);
+  }
+
+  const productos = await respuesta.json();
+
+  return productos[0] ?? null;
+};
+
 const crearProducto = async (producto) => {
   const respuesta = await fetch(`${SUPABASE_URL}/rest/v1/productos`, {
     method: 'POST',

@@ -259,6 +259,15 @@ const iniciarCatalogo = async () => {
     );
 
     actualizarCatalogo();
+
+    // Si se llega con un ancla en la URL (por ejemplo desde "Volver al
+    // catálogo"), el navegador baja hasta la sección antes de que se carguen
+    // las tarjetas, y las novedades la empujan hacia abajo. Reubicamos el
+    // destino una vez renderizado el catálogo.
+    const destino = document.getElementById(location.hash.slice(1));
+    if (destino) {
+      destino.scrollIntoView();
+    }
   } catch (error) {
     console.error(error);
 
