@@ -31,7 +31,7 @@
    arriba al hacer scroll (sticky, con z-index), y al hacer clic en Novedades
    o Catálogo la sección no queda tapada por el header.
 
-   5. Banner, contenedor y footer: espero que el banner ocupe gran parte de la
+5. Banner, contenedor y footer: espero que el banner ocupe gran parte de la
    primera pantalla, con el collage de portadas a la derecha fundiéndose en
    negro hacia la izquierda, donde va el texto: una línea chica con letras
    espaciadas, el título grande (que se achica solo en pantallas chicas, sin
@@ -46,7 +46,7 @@
    lugar, y al hacer clic en Novedades o Catálogo la sección sigue sin quedar
    tapada por el header.
 
-   6. Datos y render del catálogo: espero que exista assets/js/productos.js con
+6. Datos y render del catálogo: espero que exista assets/js/productos.js con
    un array de 16 productos (id, titulo, coleccion, precio, portada, novedad y
    descripcion) y un assets/js/main.js, los dos cargados con defer. Al abrir
    la página, Novedades muestra solo las 4 historietas marcadas como novedad y
@@ -108,8 +108,8 @@
 
 11. Agregar al carrito: espero que al tocar "Agregar al carrito" en
     cualquier card (de novedades o del catálogo), el botón cambie a
-    "¡Agregado!" por un segundo y la burbuja del carrito en el header sume
-    1. Si agrego dos veces la misma historieta, la burbuja sigue sumando
+    "¡Agregado!" por un segundo y la burbuja del carrito en el header sume 1.
+    Si agrego dos veces la misma historieta, la burbuja sigue sumando
     (cuenta unidades). En DevTools → Application → Local Storage aparece la
     clave micomic-carrito con un array de objetos con id y cantidad. Si
     recargo la página, la burbuja mantiene el número. Agregar sigue
@@ -297,3 +297,13 @@
     cantidad, por ejemplo "Ver carrito (3 productos)", y se actualiza al
     agregar o quitar productos. El resto del sitio se ve y funciona
     igual que antes.
+
+26. Limpieza y SEO: espero que en GitHub las predicciones 5, 6 y 11 se
+    vean con el mismo formato que las demás (numeradas, sin sangría de
+    más y sin una lista dentro de la 11), sin que cambie ninguna
+    palabra. Las carpetas assets/img y assets/js ya no tienen el archivo
+    .gitkeep y siguen teniendo sus archivos. La regla de la tabla del
+    admin en el bloque de 1024px queda con la misma sangría que el resto.
+    Cada página tiene su propio meta description en el head, y al correr
+    Lighthouse en la categoría SEO las cinco páginas pasan de 91 a 100.
+    El sitio se ve y funciona exactamente igual que antes.
