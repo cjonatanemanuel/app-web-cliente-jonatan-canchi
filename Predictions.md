@@ -269,3 +269,18 @@
     en la pestaña Rendering, activo la emulación de
     prefers-reduced-motion: reduce, el salto vuelve a ser inmediato. En
     el resto del sitio no cambia nada.
+
+24. Página de detalle del producto: espero que al tocar la portada o
+    el título de una historieta en el inicio se abra producto.html con
+    el id en la URL, y que la página tenga el mismo header, menú, footer
+    y favicon que las demás. Arriba aparece una banda oscura con la
+    portada desenfocada de fondo; adelante, la portada nítida, la
+    colección en rojo, el título, el precio y la sinopsis. El título de
+    la pestaña pasa a ser el nombre de la historieta. "Agregar al
+    carrito" suma una unidad a la burbuja del carrito, y el corazón se
+    marca y desmarca; al volver al inicio, esa historieta aparece con el
+    mismo estado de favorito. Si cambio el id de la URL por uno que no
+    existe, o lo borro, se ve "No encontramos esa historieta". El link
+    "Volver al catálogo" me deja en la sección del catálogo, con el
+    título visible y sin que la página quede cortada. En celular todo
+    queda en una columna, sin scroll horizontal.
