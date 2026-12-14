@@ -1336,3 +1336,10 @@ main {
     content: none;
   }
 }
+
+/* Scroll suave, solo si el usuario no pidió reducir el movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
