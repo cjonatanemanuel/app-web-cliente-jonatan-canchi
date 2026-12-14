@@ -835,6 +835,7 @@ main {
 }
 
 .tabla-productos caption {
+  display: block;
   text-align: left;
   font-family: var(--fuente-titulos);
   text-transform: uppercase;
@@ -842,12 +843,55 @@ main {
   padding-bottom: var(--espacio-medio);
 }
 
+.tabla-productos,
+.tabla-productos tbody {
+  display: block;
+}
+
+.tabla-productos thead {
+  display: none;
+}
+
+.tabla-productos tbody tr {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  column-gap: var(--espacio-medio);
+  padding: var(--espacio-medio);
+  margin-bottom: var(--espacio-medio);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+}
+
 .tabla-productos th,
 .tabla-productos td {
   text-align: left;
   vertical-align: middle;
-  padding: var(--espacio-chico) var(--espacio-medio);
-  border-bottom: 1px solid var(--color-borde);
+  padding: 0.15rem 0;
+}
+
+.tabla-productos tbody th,
+.tabla-productos tbody td {
+  grid-column: 2;
+}
+
+.tabla-productos .tabla-portada {
+  grid-column: 1;
+  grid-row: 1 / 6;
+  align-self: start;
+}
+
+.tabla-productos .tabla-acciones {
+  order: 2;
+  grid-column: 1 / -1;
+  margin-top: var(--espacio-chico);
+  padding-top: var(--espacio-chico);
+  border-top: 1px solid var(--color-borde);
+}
+
+.tabla-productos td[data-label]::before {
+  content: attr(data-label) ': ';
+  font-weight: 600;
+  color: var(--color-texto-gris);
 }
 
 .tabla-productos thead th {
@@ -863,6 +907,7 @@ main {
 }
 
 .tabla-id {
+  order: 1;
   color: var(--color-texto-gris);
 }
 
@@ -1168,6 +1213,16 @@ main {
   .pie-contenido {
     flex-direction: row;
   }
+
+  .tabla-productos tbody {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espacio-medio);
+  }
+
+  .tabla-productos tbody tr {
+    margin-bottom: 0;
+  }
 }
 
 /* Escritorio: desde 1024px */
@@ -1197,5 +1252,40 @@ main {
   .resumen {
     position: sticky;
     top: 140px;
+  }
+
+  .tabla-productos {
+    display: table;
+  }
+
+  .tabla-productos caption {
+    display: table-caption;
+  }
+
+  .tabla-productos thead {
+    display: table-header-group;
+  }
+
+  .tabla-productos tbody {
+    display: table-row-group;
+  }
+
+  .tabla-productos tbody tr {
+    display: table-row;
+    border: none;
+  }
+
+  .tabla-productos th,
+  .tabla-productos td {
+    padding: var(--espacio-chico) var(--espacio-medio);
+    border-bottom: 1px solid var(--color-borde);
+  }
+
+  .tabla-productos .tabla-acciones {
+    border-top: none;
+  }
+
+  .tabla-productos td[data-label]::before {
+    content: none;
   }
 }
