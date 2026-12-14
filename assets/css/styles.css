@@ -125,15 +125,49 @@ img {
   line-height: 1;
 }
 
+.boton-menu {
+  grid-column: 1;
+  justify-self: start;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background-color: transparent;
+  color: var(--color-texto);
+}
+
+.boton-menu .icono-cerrar,
+.boton-menu[aria-expanded="true"] .icono-abrir {
+  display: none;
+}
+
+.boton-menu[aria-expanded="true"] .icono-cerrar {
+  display: block;
+}
+
+.cabecera nav {
+  display: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cabecera nav.abierto {
+  display: block;
+}
+
 .cabecera nav ul {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   justify-content: center;
-  gap: var(--espacio-chico) var(--espacio-medio);
   list-style: none;
 }
 
+.cabecera nav li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 .cabecera nav a {
+  display: block;
+  padding: 0.75rem var(--espacio-medio);
   color: var(--color-texto);
   font-family: var(--fuente-titulos);
   text-transform: uppercase;
@@ -259,10 +293,36 @@ main {
   padding: var(--espacio-medio);
 }
 
-.filtros form {
+.boton-filtros {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.7rem var(--espacio-medio);
+  border-radius: 4px;
+  background-color: var(--color-superficie);
+  font-family: var(--fuente-titulos);
+  text-transform: uppercase;
+}
+
+.boton-filtros::after {
+  content: '▾';
+  transition: transform 0.2s;
+}
+
+.boton-filtros[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+.filtros form {
+  display: none;
   flex-wrap: wrap;
   column-gap: var(--espacio-grande);
+  margin-top: var(--espacio-medio);
+}
+
+.filtros form.abierto {
+  display: flex;
 }
 
 .filtros fieldset {
@@ -1043,8 +1103,26 @@ main {
     padding-inline: var(--espacio-grande);
   }
 
+  .boton-menu {
+    display: none;
+  }
+
+  .cabecera nav {
+    display: block;
+    border-top: none;
+  }
+
   .cabecera nav ul {
+    flex-direction: row;
     gap: var(--espacio-grande);
+  }
+
+  .cabecera nav li + li {
+    border-top: none;
+  }
+
+  .cabecera nav a {
+    padding: 0;
   }
 
   .banner {
@@ -1100,6 +1178,15 @@ main {
 
   .catalogo {
     grid-template-columns: 220px 1fr;
+  }
+
+  .boton-filtros {
+    display: none;
+  }
+
+  .filtros form {
+    display: flex;
+    margin-top: 0;
   }
 
   .carrito-grid,
