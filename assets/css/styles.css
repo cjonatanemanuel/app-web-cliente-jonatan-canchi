@@ -177,6 +177,7 @@ img {
   color: var(--color-acento-claro);
 }
 
+#inicio,
 #novedades,
 #catalogo {
   scroll-margin-top: 130px;
@@ -1334,5 +1335,12 @@ main {
 
   .tabla-productos td[data-label]::before {
     content: none;
+  }
+}
+
+/* Scroll suave, solo si el usuario no pidió reducir el movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
