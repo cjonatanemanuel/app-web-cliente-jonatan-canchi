@@ -291,7 +291,10 @@ main {
 .filtros input[type="search"],
 .admin input:not([type="checkbox"]),
 .admin select,
-.admin textarea {
+.admin textarea,
+.contacto input,
+.contacto select,
+.contacto textarea {
   width: 100%;
   padding: 0.4rem var(--espacio-chico);
   border: 1px solid var(--color-borde);
@@ -303,7 +306,10 @@ main {
 .filtros input[type="search"]:focus-visible,
 .admin input:not([type="checkbox"]):focus-visible,
 .admin select:focus-visible,
-.admin textarea:focus-visible {
+.admin textarea:focus-visible,
+.contacto input:focus-visible,
+.contacto select:focus-visible,
+.contacto textarea:focus-visible {
   outline: 2px solid var(--color-acento);
   outline-offset: 1px;
 }
@@ -698,7 +704,10 @@ main {
 
 .admin input:user-invalid,
 .admin select:user-invalid,
-.admin textarea:user-invalid {
+.admin textarea:user-invalid,
+.contacto input:user-invalid,
+.contacto select:user-invalid,
+.contacto textarea:user-invalid {
   border-color: var(--color-acento);
 }
 
@@ -788,11 +797,14 @@ main {
 }
 
 .admin select,
-.admin textarea {
+.admin textarea,
+.contacto select,
+.contacto textarea {
   background-color: var(--color-card);
 }
 
-.admin textarea {
+.admin textarea,
+.contacto textarea {
   resize: vertical;
 }
 
@@ -846,7 +858,8 @@ main {
   height: 1rem;
 }
 
-.boton-guardar {
+.boton-guardar,
+.boton-enviar {
   justify-self: start;
   font-family: var(--fuente-titulos);
   text-transform: uppercase;
@@ -854,7 +867,8 @@ main {
   transition: background-color 0.2s;
 }
 
-.boton-guardar:hover {
+.boton-guardar:hover,
+.boton-enviar:hover {
   background-color: var(--color-texto-oscuro);
 }
 
@@ -909,6 +923,60 @@ main {
   text-decoration: underline;
   padding: 0.3rem 0.5rem;
   font-size: 0.9rem;
+}
+
+.contacto {
+  padding-block: 3rem;
+}
+
+.contacto h1 {
+  font-size: 2rem;
+}
+
+.contacto-intro {
+  color: var(--color-texto-gris);
+  margin-bottom: var(--espacio-grande);
+}
+
+.contacto-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--espacio-grande);
+  align-items: start;
+}
+
+.form-contacto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-medio);
+  background-color: var(--color-card);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: var(--espacio-grande);
+}
+
+.contacto-info {
+  display: grid;
+  gap: var(--espacio-medio);
+  padding: 1.25rem;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-borde);
+  border-top: 3px solid var(--color-acento);
+  border-radius: 6px;
+}
+
+.contacto-info h2 {
+  font-size: 1.3rem;
+}
+
+.contacto-info h3 {
+  font-size: 0.95rem;
+  color: var(--color-texto-gris);
+}
+
+.contacto-info a {
+  color: var(--color-acento);
+  font-weight: 600;
 }
 
 .pie {
