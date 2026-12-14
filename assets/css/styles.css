@@ -127,8 +127,9 @@ img {
 
 .cabecera nav ul {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: var(--espacio-grande);
+  gap: var(--espacio-chico) var(--espacio-medio);
   list-style: none;
 }
 
@@ -151,7 +152,7 @@ img {
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
-  padding-inline: var(--espacio-grande);
+  padding-inline: var(--espacio-medio);
 }
 
 main {
@@ -166,9 +167,8 @@ main {
   color: var(--color-texto);
   min-height: clamp(26rem, 70dvh, 36rem);
   background-image: linear-gradient(
-      to right,
-      var(--color-fondo) 45%,
-      transparent 85%
+      rgba(18, 18, 18, 0.85),
+      rgba(18, 18, 18, 0.85)
     ),
     url('../img/banner-portadas.webp');
   background-size: cover;
@@ -237,13 +237,13 @@ main {
 .lista-novedades,
 .lista-productos {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--espacio-grande) var(--espacio-medio);
 }
 
 .catalogo {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 1fr;
   gap: var(--espacio-grande);
   align-items: start;
 }
@@ -259,12 +259,19 @@ main {
   padding: var(--espacio-medio);
 }
 
+.filtros form {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--espacio-grande);
+}
+
 .filtros fieldset {
   border: none;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: var(--espacio-chico);
   align-items: center;
+  flex: 1 1 10rem;
   margin-bottom: var(--espacio-medio);
 }
 
@@ -474,7 +481,7 @@ main {
 
 .carrito-grid {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: 1fr;
   gap: var(--espacio-grande);
   align-items: start;
 }
@@ -486,8 +493,11 @@ main {
 
 .fila-carrito {
   display: grid;
-  grid-template-columns: 72px 1fr auto 110px auto;
-  gap: 1.25rem;
+  grid-template-columns: 72px 1fr auto;
+  grid-template-areas:
+    'imagen info eliminar'
+    'imagen cantidad subtotal';
+  gap: var(--espacio-chico) 1.25rem;
   align-items: center;
   padding: 0.75rem 1rem;
   background-color: var(--color-card);
@@ -496,10 +506,15 @@ main {
 }
 
 .fila-carrito img {
+  grid-area: imagen;
   width: 72px;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.fila-info {
+  grid-area: info;
 }
 
 .fila-info h3 {
@@ -513,6 +528,8 @@ main {
 }
 
 .fila-cantidad {
+  grid-area: cantidad;
+  justify-self: start;
   display: flex;
   align-items: center;
   border: 1px solid var(--color-borde);
@@ -533,11 +550,14 @@ main {
 }
 
 .fila-subtotal {
+  grid-area: subtotal;
   font-weight: 600;
   text-align: right;
 }
 
 .fila-eliminar {
+  grid-area: eliminar;
+  align-self: start;
   background-color: transparent;
   color: var(--color-acento);
   font-size: 0.8rem;
@@ -545,8 +565,6 @@ main {
 }
 
 .resumen {
-  position: sticky;
-  top: 140px;
   display: grid;
   gap: 0.75rem;
   padding: 1.25rem;
@@ -734,7 +752,7 @@ main {
 }
 
 .admin-panel {
-  padding: var(--espacio-grande);
+  padding: var(--espacio-medio);
   display: grid;
   gap: var(--espacio-medio);
 }
@@ -780,6 +798,7 @@ main {
 }
 
 .tabla-productos tbody th {
+  min-width: 12rem;
   font-weight: 600;
 }
 
@@ -811,7 +830,7 @@ main {
 .admin-alta {
   border: 1px solid var(--color-borde);
   border-radius: 6px;
-  padding: var(--espacio-medio) var(--espacio-grande) var(--espacio-grande);
+  padding: var(--espacio-medio);
   background-color: var(--color-fondo-claro);
   scroll-margin-top: 140px;
 }
@@ -823,7 +842,7 @@ main {
 
 .form-producto {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: var(--espacio-medio);
 }
 
@@ -897,7 +916,7 @@ main {
   padding: 0.7rem var(--espacio-grande);
 }
 
-.tabla-acciones {
+.tabla-productos td {
   white-space: nowrap;
 }
 
@@ -940,19 +959,19 @@ main {
 
 .contacto-grid {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: 1fr;
   gap: var(--espacio-grande);
   align-items: start;
 }
 
 .form-contacto {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: var(--espacio-medio);
   background-color: var(--color-card);
   border: 1px solid var(--color-borde);
   border-radius: 6px;
-  padding: var(--espacio-grande);
+  padding: var(--espacio-medio);
 }
 
 .contacto-info {
@@ -987,6 +1006,7 @@ main {
 
 .pie-contenido {
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
@@ -995,6 +1015,8 @@ main {
 
 .pie-contenido nav ul {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--espacio-medio);
   list-style: none;
 }
@@ -1013,4 +1035,80 @@ main {
 
 .pie-copyright {
   color: var(--color-texto-suave);
+}
+
+/* Tablet: desde 768px */
+@media (min-width: 768px) {
+  .contenedor {
+    padding-inline: var(--espacio-grande);
+  }
+
+  .cabecera nav ul {
+    gap: var(--espacio-grande);
+  }
+
+  .banner {
+    background-image: linear-gradient(
+        to right,
+        var(--color-fondo) 45%,
+        transparent 85%
+      ),
+      url('../img/banner-portadas.webp');
+  }
+
+  .lista-novedades {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .lista-productos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .fila-carrito {
+    grid-template-columns: 72px 1fr auto 110px auto;
+    grid-template-areas: 'imagen info cantidad subtotal eliminar';
+  }
+
+  .fila-eliminar {
+    align-self: center;
+  }
+
+  .admin-panel,
+  .form-contacto {
+    padding: var(--espacio-grande);
+  }
+
+  .admin-alta {
+    padding: var(--espacio-medio) var(--espacio-grande) var(--espacio-grande);
+  }
+
+  .form-producto,
+  .form-contacto {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pie-contenido {
+    flex-direction: row;
+  }
+}
+
+/* Escritorio: desde 1024px */
+@media (min-width: 1024px) {
+  .lista-productos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .catalogo {
+    grid-template-columns: 220px 1fr;
+  }
+
+  .carrito-grid,
+  .contacto-grid {
+    grid-template-columns: 1fr 320px;
+  }
+
+  .resumen {
+    position: sticky;
+    top: 140px;
+  }
 }
