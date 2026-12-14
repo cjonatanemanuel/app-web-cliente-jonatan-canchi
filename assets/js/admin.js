@@ -25,9 +25,11 @@ const crearFilaProducto = (producto) => {
 
   const celdaId = document.createElement('td');
   celdaId.className = 'tabla-id';
+  celdaId.dataset.label = 'ID';
   celdaId.textContent = producto.id;
 
   const celdaPortada = document.createElement('td');
+  celdaPortada.className = 'tabla-portada';
 
   const portada = document.createElement('img');
   portada.className = 'tabla-miniatura';
@@ -44,12 +46,15 @@ const crearFilaProducto = (producto) => {
   celdaTitulo.textContent = producto.titulo;
 
   const celdaColeccion = document.createElement('td');
+  celdaColeccion.dataset.label = 'Colección';
   celdaColeccion.textContent = producto.coleccion;
 
   const celdaPrecio = document.createElement('td');
+  celdaPrecio.dataset.label = 'Precio';
   celdaPrecio.textContent = formatearPrecio(producto.precio);
 
   const celdaNovedad = document.createElement('td');
+  celdaNovedad.dataset.label = 'Novedad';
   celdaNovedad.textContent = producto.novedad ? 'Sí' : 'No';
 
   const celdaAcciones = document.createElement('td');
