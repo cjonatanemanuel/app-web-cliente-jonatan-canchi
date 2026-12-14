@@ -248,3 +248,16 @@
     tablet, las cards se ven de a dos por fila. En la computadora se ve
     la tabla de siempre, con encabezados y sin las etiquetas. Editar y
     Eliminar siguen funcionando en todos los anchos.
+
+22. Footer estilo y favicon: espero que en la pestaña del
+    navegador se vea el favicon con la M roja del logo en el inicio, el
+    carrito, el contacto y el admin, y que ya no aparezca en la consola
+    el error 404 de favicon.ico. En el footer de esas cuatro páginas, en
+    la computadora, se ve el logo a la izquierda, los links Novedades,
+    Catálogo y Carrito en una columna y Contacto y Administrar en otra, en
+    mayúsculas, y a la derecha "Seguinos" con los íconos de Instagram,
+    Facebook, X y YouTube, que se ponen rojos al pasar el mouse y abren
+    la red en otra pestaña. Abajo, separada por una línea, hay una fila
+    centrada con el copyright. En celular todo queda apilado y centrado,
+    sin scroll horizontal. Los links del footer siguen llevando a la
+    sección o la página correcta.
