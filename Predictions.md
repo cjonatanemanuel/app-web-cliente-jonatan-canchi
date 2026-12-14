@@ -307,3 +307,14 @@
     Cada página tiene su propio meta description en el head, y al correr
     Lighthouse en la categoría SEO las cinco páginas pasan de 91 a 100.
     El sitio se ve y funciona exactamente igual que antes.
+
+27. Ajuste del header: espero que en la computadora el logo quede
+    pegado al borde de arriba de la pantalla, sin margen encima, y que
+    una línea sutil separe la fila del logo de la fila de los links.
+    Los links quedan un poco más chicos, con más separación entre
+    letras y con aire arriba y abajo, sin quedar pegados al borde
+    inferior del header. En celular, la fila del logo es más baja, el
+    ícono de menú y el del carrito siguen centrados en altura, y al
+    abrir el menú se ve una sola línea entre el logo y los links. Al
+    tocar Novedades o Catálogo, el título de la sección sigue quedando
+    visible debajo del header. El resto del sitio no cambia.
