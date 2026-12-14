@@ -318,3 +318,14 @@
     abrir el menú se ve una sola línea entre el logo y los links. Al
     tocar Novedades o Catálogo, el título de la sección sigue quedando
     visible debajo del header. El resto del sitio no cambia.
+
+28. Actualización del README: espero que el README ya no hable de
+    funcionalidades "previstas" sino de las que están hechas, con
+    capturas del inicio, del detalle, del carrito, de la vista de
+    celular y del admin, que se vean en GitHub. Explica cómo usar el
+    sitio y cómo entrar al admin sin mostrar el usuario ni la
+    contraseña, las tecnologías, cómo se protegen los datos con
+    Supabase, la estructura de carpetas, los resultados de Lighthouse,
+    la metodología con links a las predicciones, a la bitácora y a los
+    logs, y las mejoras pendientes. Todos los links del README abren
+    bien y la línea del autor queda corregida.
