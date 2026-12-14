@@ -261,3 +261,11 @@
     centrada con el copyright. En celular todo queda apilado y centrado,
     sin scroll horizontal. Los links del footer siguen llevando a la
     sección o la página correcta.
+
+23. Scroll suave: espero que al tocar "Ver catálogo" en el banner, o
+    Novedades y Catálogo en el menú o en el footer del inicio, la página
+    baje con una animación suave en lugar de saltar de golpe, y que la
+    sección siga quedando debajo del header, sin taparse. Si en DevTools,
+    en la pestaña Rendering, activo la emulación de
+    prefers-reduced-motion: reduce, el salto vuelve a ser inmediato. En
+    el resto del sitio no cambia nada.
