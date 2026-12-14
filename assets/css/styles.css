@@ -90,7 +90,8 @@ img {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: var(--espacio-medio);
+  padding-inline: var(--espacio-medio);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .cabecera-logo {
@@ -147,7 +148,6 @@ img {
 
 .cabecera nav {
   display: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .cabecera nav.abierto {
@@ -1315,7 +1315,6 @@ main {
 
   .cabecera nav {
     display: block;
-    border-top: none;
   }
 
   .cabecera nav ul {
@@ -1328,7 +1327,9 @@ main {
   }
 
   .cabecera nav a {
-    padding: 0;
+    padding: 0.75rem 0;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
   }
 
   .banner {
