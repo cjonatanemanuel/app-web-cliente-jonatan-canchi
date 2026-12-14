@@ -284,3 +284,16 @@
     "Volver al catálogo" me deja en la sección del catálogo, con el
     título visible y sin que la página quede cortada. En celular todo
     queda en una columna, sin scroll horizontal.
+
+25. Accesibilidad: espero que, al correr Lighthouse en la categoría
+    Accessibility, la página del carrito pase de 91 (vacío) y 93 (con
+    productos) a 100, igual que el resto del sitio. En el carrito, los
+    links "Seguir comprando" y "Ver el catálogo" se ven en el rojo
+    oscuro del sitio y subrayados, y la consola de Lighthouse ya no
+    marca problemas de contraste. Los títulos de cada producto del
+    carrito pasan a ser h2, se ven igual que antes y el orden de los
+    títulos queda h1, h2. Al pasar el lector de pantalla por el ícono
+    del carrito, o al inspeccionarlo en DevTools, su nombre incluye la
+    cantidad, por ejemplo "Ver carrito (3 productos)", y se actualiza al
+    agregar o quitar productos. El resto del sitio se ve y funciona
+    igual que antes.

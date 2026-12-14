@@ -578,7 +578,7 @@ main {
   grid-area: info;
 }
 
-.fila-info h3 {
+.fila-info h2 {
   font-size: 1.05rem;
   line-height: 1.25;
 }
@@ -674,6 +674,12 @@ main {
   padding-block: var(--espacio-grande);
   text-align: center;
   color: var(--color-texto-gris);
+}
+
+.resumen a,
+.carrito-vacio a {
+  color: var(--color-acento);
+  text-decoration: underline;
 }
 
 #dialogo-compra {
