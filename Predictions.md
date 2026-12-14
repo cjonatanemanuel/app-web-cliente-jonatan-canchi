@@ -297,3 +297,13 @@
     cantidad, por ejemplo "Ver carrito (3 productos)", y se actualiza al
     agregar o quitar productos. El resto del sitio se ve y funciona
     igual que antes.
+
+26. Limpieza y SEO: espero que en GitHub las predicciones 5, 6 y 11 se
+    vean con el mismo formato que las demás (numeradas, sin sangría de
+    más y sin una lista dentro de la 11), sin que cambie ninguna
+    palabra. Las carpetas assets/img y assets/js ya no tienen el archivo
+    .gitkeep y siguen teniendo sus archivos. La regla de la tabla del
+    admin en el bloque de 1024px queda con la misma sangría que el resto.
+    Cada página tiene su propio meta description en el head, y al correr
+    Lighthouse en la categoría SEO las cinco páginas pasan de 91 a 100.
+    El sitio se ve y funciona exactamente igual que antes.
