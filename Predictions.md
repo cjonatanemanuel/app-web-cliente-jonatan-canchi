@@ -237,3 +237,14 @@
     los links vuelven a verse en una fila, pero los filtros siguen
     desplegables. En la computadora no se ve ninguno de los dos botones
     y todo queda como antes de este PR. La consola no muestra errores.
+
+21. Tabla del admin como cards: espero que en DevTools, con un ancho de
+    celular, al iniciar sesión en el admin la tabla ya no tenga
+    encabezados ni scroll horizontal: cada producto se ve como una card
+    con la portada a la izquierda y, a la derecha, el título y los datos
+    con su nombre adelante ("Colección: Spider-Man", "Precio: $14.999",
+    "Novedad: Sí", "ID: 1"), y abajo los botones Editar y Eliminar. En
+    Elements, las celdas tienen el atributo data-label. Con un ancho de
+    tablet, las cards se ven de a dos por fila. En la computadora se ve
+    la tabla de siempre, con encabezados y sin las etiquetas. Editar y
+    Eliminar siguen funcionando en todos los anchos.
