@@ -208,3 +208,18 @@
     responder a email" con los datos que escribí, y el formulario se
     vacía. En Network no aparece ningún pedido al enviar, porque el
     envío es simulado.
+
+19. Layout responsive: espero que en DevTools, en modo dispositivo con un
+    ancho de celular (390 px), la página no tenga scroll horizontal: las
+    novedades y el catálogo muestran dos cards por fila, los filtros
+    aparecen arriba del catálogo, el banner muestra el texto sobre el
+    collage oscurecido y el footer se apila centrado. En el carrito, cada
+    fila se reacomoda con la portada a la izquierda y la cantidad y el
+    subtotal debajo del título, y el resumen queda abajo. El contacto y
+    el formulario del admin se ven en una sola columna, y la tabla del
+    admin se desplaza de costado sin que "Spider-Man" se corte. Con un
+    ancho de tablet (768 px), las novedades pasan a cuatro por fila, el
+    catálogo a tres y los filtros se ordenan en tres columnas. Con un
+    ancho de computadora (1280 px), todo se ve igual que antes de este
+    PR: filtros a la izquierda, cuatro cards por fila y el resumen del
+    carrito fijo al costado.
